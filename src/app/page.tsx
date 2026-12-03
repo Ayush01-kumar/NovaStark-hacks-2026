@@ -1,19 +1,11 @@
 import {
-  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   Armchair,
-  ArrowUpDown,
-  BadgeCheck,
-  Bell,
   BriefcaseBusiness,
   Bus,
   Check,
-  ChevronDown,
-  CircleHelp,
   Clock3,
-  Compass,
-  CreditCard,
   Crown,
   Gift,
   Headphones,
@@ -26,8 +18,8 @@ import {
   Sparkles,
   Ticket,
   Users,
-  Wallet,
 } from "lucide-react";
+import { AppShell } from "@/components/app-shell";
 
 const poolPerks = [
   { name: "Group fare quote", status: "Quote requested", icon: Ticket, tone: "blue" },
@@ -47,63 +39,6 @@ const seatRows = [
   ["open", "selected", "open", "open", "taken", "open"],
   ["taken", "taken", "open", "open", "open", "open"],
 ];
-
-function BrandMark() {
-  return (
-    <div className="brand-lockup">
-      <div className="brand-mark"><Plane size={17} strokeWidth={2.4} /></div>
-      <span>farepool<span className="brand-period">.</span></span>
-    </div>
-  );
-}
-
-function Sidebar() {
-  const items = [
-    { label: "Explore flights", icon: Compass },
-    { label: "My pools", icon: Users, active: true, count: "2" },
-    { label: "Split & pay", icon: ArrowUpDown },
-    { label: "Perks & offers", icon: Gift },
-  ];
-
-  return (
-    <aside className="sidebar">
-      <BrandMark />
-      <div className="workspace-switcher">
-        <div className="workspace-avatar">A</div>
-        <div className="workspace-copy"><strong>Ayush’s trips</strong><span>Personal workspace</span></div>
-        <ChevronDown size={15} className="muted-icon" />
-      </div>
-      <div className="nav-label">WORKSPACE</div>
-      <nav className="side-nav" aria-label="Main navigation">
-        {items.map(({ label, icon: Icon, active, count }) => (
-          <a className={`nav-item${active ? " active" : ""}`} href="#" key={label} aria-current={active ? "page" : undefined}>
-            <Icon size={17} strokeWidth={1.8} /><span>{label}</span>{count && <span className="nav-count">{count}</span>}
-          </a>
-        ))}
-      </nav>
-      <div className="side-divider" />
-      <div className="nav-label">YOUR UPCOMING TRIP</div>
-      <div className="upcoming-card">
-        <div className="upcoming-route"><span>BOM</span><span className="route-dash" /><Plane size={13} /><span className="route-dash" /><span>DEL</span></div>
-        <p>Winter break · 18 Dec</p>
-        <div className="upcoming-progress"><span style={{ width: "70%" }} /></div>
-        <div className="upcoming-foot"><span>Pool is growing</span><strong>14 joined</strong></div>
-      </div>
-      <div className="sidebar-spacer" />
-      <div className="help-card"><div className="help-icon"><CircleHelp size={16} /></div><div><strong>Need a hand?</strong><span>Visit our help center</span></div><ArrowUpRight size={14} className="muted-icon" /></div>
-      <div className="profile-row"><div className="profile-avatar">AR</div><div className="profile-copy"><strong>Ayush Rajput</strong><span>Traveler</span></div><button className="icon-button small" aria-label="Profile options"><ChevronDown size={15} /></button></div>
-    </aside>
-  );
-}
-
-function Topbar() {
-  return (
-    <header className="topbar">
-      <div className="breadcrumb"><span>My pools</span><span className="breadcrumb-slash">/</span><strong>Winter break to Delhi</strong></div>
-      <div className="topbar-actions"><div className="demo-pill"><span /> DEMO DATA</div><button className="icon-button" aria-label="Notifications"><Bell size={17} /><i /></button><div className="top-avatar">AR</div></div>
-    </header>
-  );
-}
 
 function SectionHeading({ eyebrow, title, detail, right }: { eyebrow?: string; title: string; detail?: string; right?: React.ReactNode }) {
   return <div className="section-heading"><div>{eyebrow && <div className="eyebrow">{eyebrow}</div>}<h2>{title}</h2>{detail && <p>{detail}</p>}</div>{right}</div>;
@@ -209,20 +144,12 @@ function Header() {
 
 export default function Home() {
   return (
-    <div className="app-shell">
-      <Sidebar />
-      <main className="main-column">
-        <Topbar />
-        <div className="dashboard-content">
+    <AppShell active="pools" breadcrumb="Winter break to Delhi">
           <Header />
           <div className="dashboard-grid">
             <div className="main-stack"><MilestoneCard /><div className="two-up"><CabinCard /><BaggageCard /></div><div className="two-up lower-up"><ExploreCard /><RideCard /></div></div>
             <aside className="right-stack"><PassCard /><PerksCard /><section className="help-nudge"><div className="nudge-icon"><Headphones size={16} /></div><div><strong>Travel with confidence</strong><span>We’ll make each step easy to follow.</span></div><ArrowUpRight size={14} /></section></aside>
           </div>
-          <footer className="dashboard-footer"><span>FarePool is a travel coordination demo.</span><span><ShieldCheck size={13} /> Sample fares and pool details</span><span>© 2026 FarePool</span></footer>
-        </div>
-      </main>
-      <nav className="mobile-nav" aria-label="Mobile navigation"><a href="#" className="mobile-active"><Compass size={18} /><span>Explore</span></a><a href="#"><Users size={18} /><span>My pools</span></a><a href="#"><Wallet size={18} /><span>Wallet</span></a><a href="#"><CreditCard size={18} /><span>Perks</span></a></nav>
-    </div>
+    </AppShell>
   );
 }
