@@ -1,0 +1,21 @@
+# Dependencies
+/node_modules
+
+# Next.js output
+/.next/
+/out/
+
+# Local environment and logs
+.env*
+!.env.example
+*.log
+
+# Tooling output
+/coverage
+/dist
+
+# OS / editor files
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
