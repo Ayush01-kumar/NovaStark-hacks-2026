@@ -35,7 +35,7 @@ function Sidebar({ active }: { active: AppShellProps["active"] }) {
     { label: "My pools", icon: Users, href: "/dashboard", key: "pools", count: "2" },
     { label: "Group desk", icon: Building2, href: "/group-desk", key: "desk" },
     { label: "Split & pay", icon: ArrowUpDown, href: "/wallet", key: "wallet" },
-    { label: "Perks & offers", icon: Gift, href: "#perks", key: "perks" },
+    { label: "Perks & offers", icon: Gift, href: "/dashboard#perks", key: "perks" },
   ];
 
   return (
@@ -88,7 +88,7 @@ export function AppShell({ active, breadcrumb, children }: AppShellProps) {
         <Link href="/dashboard" className={active === "pools" ? "mobile-active" : ""}><Users size={18} /><span>My pools</span></Link>
         <Link href="/group-desk" className={active === "desk" ? "mobile-active" : ""}><Building2 size={18} /><span>Group desk</span></Link>
         <Link href="/wallet" className={active === "wallet" ? "mobile-active" : ""}><Wallet size={18} /><span>Wallet</span></Link>
-        <a href="#perks"><CreditCard size={18} /><span>Perks</span></a>
+        <Link href="/dashboard#perks"><CreditCard size={18} /><span>Perks</span></Link>
       </nav>
     </div>
   );
