@@ -20,7 +20,7 @@ Open [http://localhost:3000](http://localhost:3000). If port 3000 is already in 
 Start at the public landing page (`/`). The quickest presentation path takes about two minutes:
 
 1. **Landing page** (`/`): try the route/date search or use **Explore available pools**.
-2. **Explore flights** (`/explore`): search a route and date, adjust the time filter, and review indicative planning fares.
+2. **Explore flights** (`/explore`): search over the bundled global airport directory by city, country, or airport code; adjust the date and time filter; and review indicative planning fares.
 3. **My pools** (`/dashboard`): show the group milestones and flight poll. Choose **Preview +3 travelers**, then show the baggage planner, cab interest matching, and conditional perk statuses.
 4. **Group desk** (`/group-desk`): prepare a request draft. It stays on the page and is not sent to an airline.
 5. **Wallet** (`/wallet`): preview the hold and refund states. No payment is taken, and the trip summary is not a ticket or PNR.
@@ -44,6 +44,8 @@ Then open [http://localhost:3000](http://localhost:3000). Keep the development s
 2. Keep the detected **Next.js** framework preset and default build settings. Vercel detects the `package-lock.json` and installs with npm.
 3. Add no environment variables for this prototype; it has no API keys or live service connections.
 4. Deploy and open the generated URL. Walk through `/`, `/auth`, `/explore`, `/dashboard`, `/group-desk`, and `/wallet` using the app steps above.
+
+The airport autocomplete uses a bundled directory of 4,008 airports with scheduled passenger flights, so airport suggestions do not depend on a live search API. The directory snapshot is from [AirportMiles open data](https://airportmiles.com/data) (CC0, updated November 2026). This directory is for airport selection only; it does not provide live schedules, fares, or seat availability.
 
 The project uses Next.js App Router, React, TypeScript, Tailwind CSS, and Lucide icons. Its build command is `npm run build`.
 

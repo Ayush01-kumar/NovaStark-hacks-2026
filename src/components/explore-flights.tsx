@@ -32,96 +32,14 @@ const samplePools: Pool[] = [
   { id: "pnq-del-morning", origin: "PNQ", destination: "DEL", date: "2026-12-19", timeWindow: "Morning", timeRange: "06:00–11:00", joined: 11, goal: 20, sampleFare: 7190, source: "sample", quoteStatus: "Group quote requested", mood: "green" },
 ];
 
-const airports = [
-  { code: "AGR", city: "Agra", region: "Uttar Pradesh, India" },
-  { code: "AMD", city: "Ahmedabad", region: "Gujarat, India" },
-  { code: "ATQ", city: "Amritsar", region: "Punjab, India" },
-  { code: "BBI", city: "Bhubaneswar", region: "Odisha, India" },
-  { code: "BDQ", city: "Vadodara", region: "Gujarat, India" },
-  { code: "BEK", city: "Bareilly", region: "Uttar Pradesh, India" },
-  { code: "BHO", city: "Bhopal", region: "Madhya Pradesh, India" },
-  { code: "BHU", city: "Bhavnagar", region: "Gujarat, India" },
-  { code: "BKB", city: "Bikaner", region: "Rajasthan, India" },
-  { code: "BLR", city: "Bengaluru", region: "Karnataka, India" },
-  { code: "BOM", city: "Mumbai", region: "Maharashtra, India" },
-  { code: "CCJ", city: "Kozhikode", region: "Kerala, India" },
-  { code: "CCU", city: "Kolkata", region: "West Bengal, India" },
-  { code: "CJB", city: "Coimbatore", region: "Tamil Nadu, India" },
-  { code: "COK", city: "Kochi", region: "Kerala, India" },
-  { code: "DED", city: "Dehradun", region: "Uttarakhand, India" },
-  { code: "DEL", city: "New Delhi", region: "Delhi, India" },
-  { code: "DHM", city: "Dharamshala", region: "Himachal Pradesh, India" },
-  { code: "DIB", city: "Dibrugarh", region: "Assam, India" },
-  { code: "DMU", city: "Dimapur", region: "Nagaland, India" },
-  { code: "GAU", city: "Guwahati", region: "Assam, India" },
-  { code: "GAY", city: "Gaya", region: "Bihar, India" },
-  { code: "GOI", city: "Goa (Dabolim)", region: "Goa, India" },
-  { code: "GOX", city: "Goa (Manohar International)", region: "Goa, India" },
-  { code: "HYD", city: "Hyderabad", region: "Telangana, India" },
-  { code: "IDR", city: "Indore", region: "Madhya Pradesh, India" },
-  { code: "IMF", city: "Imphal", region: "Manipur, India" },
-  { code: "ISK", city: "Nashik", region: "Maharashtra, India" },
-  { code: "IXA", city: "Agartala", region: "Tripura, India" },
-  { code: "IXB", city: "Bagdogra", region: "West Bengal, India" },
-  { code: "IXC", city: "Chandigarh", region: "Chandigarh, India" },
-  { code: "IXD", city: "Prayagraj", region: "Uttar Pradesh, India" },
-  { code: "IXE", city: "Mangaluru", region: "Karnataka, India" },
-  { code: "IXG", city: "Belagavi", region: "Karnataka, India" },
-  { code: "IXJ", city: "Jammu", region: "Jammu and Kashmir, India" },
-  { code: "IXL", city: "Leh", region: "Ladakh, India" },
-  { code: "IXM", city: "Madurai", region: "Tamil Nadu, India" },
-  { code: "IXR", city: "Ranchi", region: "Jharkhand, India" },
-  { code: "IXS", city: "Silchar", region: "Assam, India" },
-  { code: "IXU", city: "Chhatrapati Sambhajinagar", region: "Maharashtra, India" },
-  { code: "IXY", city: "Kandla", region: "Gujarat, India" },
-  { code: "IXZ", city: "Port Blair", region: "Andaman and Nicobar Islands, India" },
-  { code: "JAI", city: "Jaipur", region: "Rajasthan, India" },
-  { code: "JDH", city: "Jodhpur", region: "Rajasthan, India" },
-  { code: "JGA", city: "Jamnagar", region: "Gujarat, India" },
-  { code: "JLR", city: "Jabalpur", region: "Madhya Pradesh, India" },
-  { code: "JRH", city: "Jorhat", region: "Assam, India" },
-  { code: "KNU", city: "Kanpur", region: "Uttar Pradesh, India" },
-  { code: "LKO", city: "Lucknow", region: "Uttar Pradesh, India" },
-  { code: "MAA", city: "Chennai", region: "Tamil Nadu, India" },
-  { code: "NAG", city: "Nagpur", region: "Maharashtra, India" },
-  { code: "PAT", city: "Patna", region: "Bihar, India" },
-  { code: "PBD", city: "Porbandar", region: "Gujarat, India" },
-  { code: "PGH", city: "Pantnagar", region: "Uttarakhand, India" },
-  { code: "PNQ", city: "Pune", region: "Maharashtra, India" },
-  { code: "RAJ", city: "Rajkot", region: "Gujarat, India" },
-  { code: "RPR", city: "Raipur", region: "Chhattisgarh, India" },
-  { code: "SAG", city: "Shirdi", region: "Maharashtra, India" },
-  { code: "SXR", city: "Srinagar", region: "Jammu and Kashmir, India" },
-  { code: "TCR", city: "Thoothukudi", region: "Tamil Nadu, India" },
-  { code: "TIR", city: "Tirupati", region: "Andhra Pradesh, India" },
-  { code: "TRV", city: "Thiruvananthapuram", region: "Kerala, India" },
-  { code: "UDR", city: "Udaipur", region: "Rajasthan, India" },
-  { code: "VGA", city: "Vijayawada", region: "Andhra Pradesh, India" },
-  { code: "VNS", city: "Varanasi", region: "Uttar Pradesh, India" },
-  { code: "VTZ", city: "Visakhapatnam", region: "Andhra Pradesh, India" },
-  { code: "AUH", city: "Abu Dhabi", region: "United Arab Emirates" },
-  { code: "BKK", city: "Bangkok", region: "Thailand" },
-  { code: "CDG", city: "Paris", region: "France" },
-  { code: "CMB", city: "Colombo", region: "Sri Lanka" },
-  { code: "DOH", city: "Doha", region: "Qatar" },
-  { code: "DXB", city: "Dubai", region: "United Arab Emirates" },
-  { code: "FRA", city: "Frankfurt", region: "Germany" },
-  { code: "HKG", city: "Hong Kong", region: "Hong Kong" },
-  { code: "IST", city: "Istanbul", region: "Türkiye" },
-  { code: "KTM", city: "Kathmandu", region: "Nepal" },
-  { code: "KUL", city: "Kuala Lumpur", region: "Malaysia" },
-  { code: "LHR", city: "London", region: "United Kingdom" },
-  { code: "MCT", city: "Muscat", region: "Oman" },
-  { code: "MEL", city: "Melbourne", region: "Australia" },
-  { code: "SIN", city: "Singapore", region: "Singapore" },
-  { code: "SYD", city: "Sydney", region: "Australia" },
-  { code: "YYZ", city: "Toronto", region: "Canada" },
-];
+type Airport = { code: string; city: string; region: string; country: string; name: string; size: string };
 
 const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 const readableDate = (value: string) => new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short" }).format(new Date(`${value}T12:00:00`));
+const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
+const countryName = (code: string) => countryNames.of(code) ?? code;
 
-function AirportAutocomplete({ label, value, onChange }: { label: string; value: string; onChange: (code: string) => void }) {
+function AirportAutocomplete({ label, value, airports, loading, onChange }: { label: string; value: string; airports: Airport[]; loading: boolean; onChange: (code: string) => void }) {
   const selected = airports.find((airport) => airport.code === value);
   const [query, setQuery] = useState(selected ? `${selected.code} · ${selected.city}` : "");
   const [focused, setFocused] = useState(false);
@@ -129,15 +47,19 @@ function AirportAutocomplete({ label, value, onChange }: { label: string; value:
   const suggestions = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase();
     if (!normalized) return airports.slice(0, 8);
-    return airports.filter((airport) => `${airport.code} ${airport.city} ${airport.region}`.toLocaleLowerCase().includes(normalized)).slice(0, 8);
-  }, [query]);
+    const terms = normalized.replaceAll(",", " ").split(/\s+/).filter(Boolean);
+    return airports.filter((airport) => {
+      const searchable = `${airport.code} ${airport.city} ${airport.region} ${airport.country} ${countryName(airport.country)} ${airport.name}`.toLocaleLowerCase();
+      return terms.every((term) => searchable.includes(term));
+    }).slice(0, 12);
+  }, [airports, query]);
 
   useEffect(() => {
     const selectedAirport = airports.find((airport) => airport.code === value);
     if (selectedAirport) setQuery(`${selectedAirport.code} · ${selectedAirport.city}`);
-  }, [value]);
+  }, [airports, value]);
 
-  function choose(airport: (typeof airports)[number]) {
+  function choose(airport: Airport) {
     onChange(airport.code);
     setQuery(`${airport.code} · ${airport.city}`);
     setFocused(false);
@@ -165,7 +87,7 @@ function AirportAutocomplete({ label, value, onChange }: { label: string; value:
     <div className="search-field airport-field"><label htmlFor={inputId}>{label}</label><div className="airport-input airport-combobox">
       <MapPin size={16} />
       <input id={inputId} type="text" value={query} onChange={(event) => { setQuery(event.target.value); onChange(""); setFocused(true); setActiveIndex(0); }} onFocus={() => setFocused(true)} onBlur={() => { window.setTimeout(() => setFocused(false), 120); }} onKeyDown={handleKeyDown} role="combobox" aria-label={`${label === "FROM" ? "Origin" : "Destination"} airport`} aria-autocomplete="list" aria-expanded={focused} aria-controls={`${label.toLowerCase()}-airport-options`} placeholder="City or airport code" autoComplete="off" />
-      {focused && <div className="airport-suggestions" id={`${label.toLowerCase()}-airport-options`} role="listbox">{suggestions.length ? suggestions.map((airport, index) => <button type="button" role="option" aria-selected={index === activeIndex} className={`airport-suggestion${index === activeIndex ? " highlighted" : ""}`} key={airport.code} onMouseDown={(event) => event.preventDefault()} onClick={() => choose(airport)}><span className="airport-suggestion-code">{airport.code}</span><span className="airport-suggestion-copy"><strong>{airport.city}</strong><small>{airport.region}</small></span></button>) : <div className="airport-no-suggestions">No matching airport. Try a city name or 3-letter airport code.</div>}</div>}
+      {focused && <div className="airport-suggestions" id={`${label.toLowerCase()}-airport-options`} role="listbox">{loading ? <div className="airport-no-suggestions">Loading airport directory…</div> : suggestions.length ? suggestions.map((airport, index) => <button type="button" role="option" aria-selected={index === activeIndex} className={`airport-suggestion${index === activeIndex ? " highlighted" : ""}`} key={airport.code} onMouseDown={(event) => event.preventDefault()} onClick={() => choose(airport)}><span className="airport-suggestion-code">{airport.code}</span><span className="airport-suggestion-copy"><strong>{airport.city}</strong><small>{[airport.region, countryName(airport.country)].filter(Boolean).join(", ")}</small></span></button>) : <div className="airport-no-suggestions">No matching airport. Try a city name or 3-letter airport code.</div>}</div>}
     </div></div>
   );
 }
@@ -174,7 +96,7 @@ function SourceLabel({ source }: { source: FareSource }) {
   return <span className={`source-label ${source}`}><i />{source === "live" ? "Live fare" : "Planning estimate"}</span>;
 }
 
-function PoolResult({ pool }: { pool: Pool }) {
+function PoolResult({ pool, airports }: { pool: Pool; airports: Airport[] }) {
   const remaining = Math.max(pool.goal - pool.joined, 0);
   const progress = Math.min((pool.joined / pool.goal) * 100, 100);
 
@@ -182,7 +104,7 @@ function PoolResult({ pool }: { pool: Pool }) {
     <article className="search-pool-card">
       <div className="search-pool-top">
         <div className={`search-route-icon ${pool.mood}`}><Plane size={17} /></div>
-        <div className="search-route"><div className="route-codes"><strong>{pool.origin}</strong><span /><Plane size={14} /><span /><strong>{pool.destination}</strong></div><div className="route-cities"><span>{airports.find((airport) => airport.code === pool.origin)?.city}</span><span>{airports.find((airport) => airport.code === pool.destination)?.city}</span></div></div>
+        <div className="search-route"><div className="route-codes"><strong>{pool.origin}</strong><span /><Plane size={14} /><span /><strong>{pool.destination}</strong></div><div className="route-cities"><span>{airports.find((airport) => airport.code === pool.origin)?.city ?? pool.origin}</span><span>{airports.find((airport) => airport.code === pool.destination)?.city ?? pool.destination}</span></div></div>
         <div className="pool-count-pill"><Users size={14} /><strong>{pool.joined}<span>/{pool.goal}</span></strong><small>in this pool</small></div>
       </div>
       <div className="search-pool-meta"><span><CalendarDays size={14} />{readableDate(pool.date)}</span><i /><span><Clock3 size={14} />{pool.timeWindow} · {pool.timeRange}</span></div>
@@ -199,6 +121,8 @@ function PoolResult({ pool }: { pool: Pool }) {
 type InitialSearch = { origin: string; destination: string; date: string; timeWindow: TimeWindow | "Any time" };
 
 export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearch }) {
+  const [airportCatalog, setAirportCatalog] = useState<Airport[]>([]);
+  const [airportLoading, setAirportLoading] = useState(true);
   const [origin, setOrigin] = useState(initialSearch?.origin ?? "BOM");
   const [destination, setDestination] = useState(initialSearch?.destination ?? "DEL");
   const [date, setDate] = useState(initialSearch?.date ?? "2026-12-18");
@@ -208,6 +132,17 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
   const [routeError, setRouteError] = useState("");
   const [filters, setFilters] = useState({ origin: initialSearch?.origin ?? "BOM", destination: initialSearch?.destination ?? "DEL", date: initialSearch?.date ?? "2026-12-18", timeWindow: initialSearch?.timeWindow ?? "Morning" });
   const [searched, setSearched] = useState(Boolean(initialSearch));
+
+  useEffect(() => {
+    fetch("/airports.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load airport directory");
+        return response.json() as Promise<Airport[]>;
+      })
+      .then((directory) => setAirportCatalog(directory))
+      .catch(() => setAirportCatalog([]))
+      .finally(() => setAirportLoading(false));
+  }, []);
 
   const results = useMemo(() => samplePools.filter((pool) =>
     pool.origin === filters.origin &&
@@ -245,12 +180,12 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
       </div>
 
       <section className="card flight-search-card">
-        <div className="search-card-heading"><div><div className="eyebrow">START WITH THE JOURNEY</div><h2>Where are you headed?</h2></div><div className="search-example-note"><Info size={14} /><span>Route & date search</span></div></div>
+        <div className="search-card-heading"><div><div className="eyebrow">START WITH THE JOURNEY</div><h2>Where are you headed?</h2></div><div className="search-example-note"><Info size={14} /><span>4,008 global airports</span></div></div>
         <form onSubmit={submitSearch}>
           <div className="search-fields-row">
-            <AirportAutocomplete label="FROM" value={origin} onChange={setOrigin} />
+            <AirportAutocomplete label="FROM" value={origin} airports={airportCatalog} loading={airportLoading} onChange={setOrigin} />
             <button type="button" className="swap-airports" onClick={swapAirports} aria-label="Swap origin and destination"><ArrowDownUp size={15} /></button>
-            <AirportAutocomplete label="TO" value={destination} onChange={setDestination} />
+            <AirportAutocomplete label="TO" value={destination} airports={airportCatalog} loading={airportLoading} onChange={setDestination} />
             <label className="search-field date-field"><span>DEPARTURE</span><div className="plain-input"><CalendarDays size={16} /><input type="date" value={date} onChange={(event) => setDate(event.target.value)} aria-label="Departure date" /></div></label>
             <label className="search-field time-field"><span>TIME WINDOW</span><div className="plain-input"><Clock3 size={16} /><select value={timeWindow} onChange={(event) => setTimeWindow(event.target.value as TimeWindow | "Any time")} aria-label="Time window"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div></label>
           </div>
@@ -268,7 +203,7 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
 
       <section className="search-results-section">
         <div className="results-heading"><div><div className="eyebrow">MATCHED FOR YOUR SEARCH</div><h2>{results.length ? `${results.length} ${results.length === 1 ? "pool" : "pools"} to explore` : "No pools match those details yet"}</h2><p>{searched ? `Showing matches for ${filters.origin} → ${filters.destination} · ${readableDate(filters.date)} · ${filters.timeWindow === "Any time" ? "any time" : filters.timeWindow.toLowerCase()}.` : "Explore people traveling on your route and date."}</p></div>{results.length > 0 && <span className="result-count-chip">{results.length} matches</span>}</div>
-        {results.length > 0 ? <div className="search-results-grid">{results.map((pool) => <PoolResult pool={pool} key={pool.id} />)}</div> : <div className="empty-search-state"><div className="empty-search-icon"><Search size={21} /></div><div><strong>No pools for this search</strong><span>Try another date or time window. You can still create a pool for your trip in a later step.</span></div></div>}
+        {results.length > 0 ? <div className="search-results-grid">{results.map((pool) => <PoolResult pool={pool} airports={airportCatalog} key={pool.id} />)}</div> : <div className="empty-search-state"><div className="empty-search-icon"><Search size={21} /></div><div><strong>No pools for this search</strong><span>Airport suggestions cover the global directory. Existing pools are shown only when a route, date, and time match.</span></div></div>}
       </section>
 
       <section className="fare-clarity-card"><div className="fare-clarity-icon"><Check size={15} /></div><div><strong>Clear fares, no surprises.</strong><span>These are planning estimates, not bookable fares. Group pricing and airline perks are shown as confirmed only after the airline or partner verifies them.</span></div><div className="fare-clarity-aside"><strong>{partySize}</strong><span>{Number(partySize) === 1 ? "traveler" : "travelers"} in your party</span><i /><strong>{baggage || "0"} kg</strong><span>planned baggage</span></div></section>
