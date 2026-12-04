@@ -15,6 +15,7 @@ import {
   Users,
   WalletCards,
 } from "lucide-react";
+import { SiteFooter } from "@/components/site-footer";
 
 function PublicBrand() {
   return (
@@ -101,7 +102,7 @@ export function LandingPage() {
         <div className="landing-steps-list">{steps.map((step) => <article className="landing-step" key={step.number}><span>{step.number}</span><div><h3>{step.title}</h3><p>{step.text}</p></div><BadgeCheck size={16} /></article>)}</div>
       </section>
 
-      <footer className="public-footer"><PublicBrand /><p>FarePool helps groups coordinate travel plans. Airline offers and bookings are subject to provider confirmation.</p><span>© 2026 FarePool</span></footer>
+      <SiteFooter />
     </main>
   );
 }
