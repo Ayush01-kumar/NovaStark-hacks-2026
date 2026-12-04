@@ -79,9 +79,9 @@ export function AppShell({ active, breadcrumb, children }: AppShellProps) {
       <main className="main-column">
         <header className="topbar">
           <div className="breadcrumb"><span>{active === "explore" ? "Explore flights" : active === "wallet" ? "Split & pay" : active === "desk" ? "Group desk" : "My pools"}</span><span className="breadcrumb-slash">/</span><strong>{breadcrumb}</strong></div>
-          <div className="topbar-actions"><div className="demo-pill"><span /> DEMO DATA</div><button className="icon-button" aria-label="Notifications"><Bell size={17} /><i /></button><div className="top-avatar">AR</div></div>
+          <div className="topbar-actions"><div className="demo-pill"><span /> PREVIEW</div><button className="icon-button" aria-label="Notifications"><Bell size={17} /><i /></button><div className="top-avatar">AR</div></div>
         </header>
-        <div className="dashboard-content">{children}<footer className="dashboard-footer"><span>FarePool is a travel coordination demo.</span><span><Compass size={13} /> Prices and availability depend on provider data</span><span>© 2026 FarePool</span></footer></div>
+        <div className="dashboard-content">{children}<footer className="dashboard-footer"><span>FarePool · Preview environment</span><span><Compass size={13} /> Live provider connections are required for booking</span><span>© 2026 FarePool</span></footer></div>
       </main>
       <nav className="mobile-nav" aria-label="Mobile navigation">
         <Link href="/explore" className={active === "explore" ? "mobile-active" : ""}><Compass size={18} /><span>Explore</span></Link>

@@ -46,10 +46,10 @@ export function GroupDesk() {
 
   function submitRequest(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const id = `DEMO-Q-${Math.floor(1000 + Math.random() * 9000)}`;
+    const id = `FP-Q-${Math.floor(1000 + Math.random() * 9000)}`;
     setRequestId(id);
     setSubmitted(true);
-    setAnnouncement(`Demo quote request ${id} created for ${selectedPool.route}.`);
+    setAnnouncement(`Quote request draft ${id} prepared for ${selectedPool.route}.`);
   }
 
   function resetRequest() {
@@ -66,18 +66,18 @@ export function GroupDesk() {
         <button className="primary-button" onClick={openRequest}><Plus size={15} /> Prepare group quote request</button>
       </div>
 
-      <div className="group-desk-demo-banner"><div><ShieldCheck size={16} /><span><strong>Demo workspace.</strong> Pool totals and quote requests are sample data saved only in this page session.</span></div><span>NO BOOKING CONNECTED</span></div>
+      <div className="group-desk-demo-banner"><div><ShieldCheck size={16} /><span><strong>Quote requests stay as drafts.</strong> They aren’t sent to an airline from this page.</span></div><span>DRAFTS ONLY</span></div>
 
       <div className="group-desk-metrics">
-        <article className="card group-metric"><div className="group-metric-icon blue"><Users size={17} /></div><div><span>TRAVELERS ACROSS POOLS</span><strong>{joinedTotal}</strong><small>Sample member count</small></div></article>
+        <article className="card group-metric"><div className="group-metric-icon blue"><Users size={17} /></div><div><span>TRAVELERS ACROSS POOLS</span><strong>{joinedTotal}</strong><small>Across current groups</small></div></article>
         <article className="card group-metric"><div className="group-metric-icon green"><Plane size={17} /></div><div><span>ACTIVE POOLS</span><strong>{pools.length}</strong><small>Routes being coordinated</small></div></article>
-        <article className="card group-metric"><div className="group-metric-icon gold"><FileText size={17} /></div><div><span>NEAR DEMO TARGET</span><strong>{readyCount}</strong><small>Targets are not airline thresholds</small></div></article>
-        <article className="card group-metric"><div className="group-metric-icon violet"><Clock3 size={17} /></div><div><span>QUOTE REQUESTS</span><strong>{submitted ? "1" : "0"}</strong><small>Local demo requests only</small></div></article>
+        <article className="card group-metric"><div className="group-metric-icon gold"><FileText size={17} /></div><div><span>NEAR COORDINATION TARGET</span><strong>{readyCount}</strong><small>Airline terms may differ</small></div></article>
+        <article className="card group-metric"><div className="group-metric-icon violet"><Clock3 size={17} /></div><div><span>QUOTE REQUESTS</span><strong>{submitted ? "1" : "0"}</strong><small>Drafts on this page</small></div></article>
       </div>
 
       <div className="group-desk-grid">
         <section className="card pool-overview-card">
-          <div className="card-heading-row"><div><div className="eyebrow">POOL OVERVIEW</div><h3>Coordinating groups</h3></div><span className="group-sample-tag">SAMPLE DATA</span></div>
+          <div className="card-heading-row"><div><div className="eyebrow">POOL OVERVIEW</div><h3>Coordinating groups</h3></div><span className="group-sample-tag">{pools.length} ACTIVE</span></div>
           <div className="group-pool-list">{pools.map((pool) => {
             const selected = selectedId === pool.id;
             const percent = Math.min(Math.round((pool.members / pool.target) * 100), 100);
@@ -104,8 +104,8 @@ export function GroupDesk() {
 
       <div className="group-desk-lower-grid">
         <section className="card group-requests-card"><div className="card-heading-row"><div><div className="eyebrow">REQUEST ACTIVITY</div><h3>Group quote requests</h3></div><span className="ledger-count">{submitted ? "1 request" : "0 requests"}</span></div>
-          {submitted ? <div className="group-request-entry"><div className="group-request-icon"><Send size={15} /></div><div className="group-request-copy"><div><strong>{selectedPool.route}</strong><span className="request-demo-status">DEMO · PREPARED</span></div><span>{selectedPool.date} · {selectedPool.members} travelers · Reference {requestId}</span><small>Contact: {contact}{notes ? ` · ${notes}` : ""}</small></div><span className="request-step">NOT SENT TO AIRLINE</span></div> : <div className="group-empty-requests"><div><FileText size={17} /></div><span><strong>No quote requests yet</strong><small>Choose a pool and prepare a request to see its demo status here.</small></span></div>}
-          <div className="group-requests-disclaimer"><ShieldCheck size={13} /><span>“Prepared” means a local demo record only. No airline has received this request.</span></div>
+          {submitted ? <div className="group-request-entry"><div className="group-request-icon"><Send size={15} /></div><div className="group-request-copy"><div><strong>{selectedPool.route}</strong><span className="request-demo-status">DRAFT · NOT SENT</span></div><span>{selectedPool.date} · {selectedPool.members} travelers · Reference {requestId}</span><small>Contact: {contact}{notes ? ` · ${notes}` : ""}</small></div></div> : <div className="group-empty-requests"><div><FileText size={17} /></div><span><strong>No quote requests yet</strong><small>Prepare a request to see its draft status here.</small></span></div>}
+          <div className="group-requests-disclaimer"><ShieldCheck size={13} /><span>Quote drafts are kept on this page and aren’t sent to an airline.</span></div>
         </section>
         <section className="card group-terms-card"><div className="group-terms-icon"><Building2 size={17} /></div><div><div className="eyebrow">AIRLINE CONFIRMATION REQUIRED</div><h3>Keep every quote conditional</h3><p>Group fare availability, minimum traveler count, baggage rules, seats, payment deadlines, and change terms vary by airline and itinerary.</p><span><Check size={12} /> No booking or ticket is issued here</span></div></section>
       </div>
@@ -113,16 +113,16 @@ export function GroupDesk() {
 
       {requestOpen && <div className="group-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) resetRequest(); }}><section className="group-request-modal" role="dialog" aria-modal="true" aria-labelledby="group-modal-title">
         <div className="group-modal-top"><div className="group-modal-icon"><FileText size={18} /></div><button className="group-modal-close" onClick={resetRequest} aria-label="Close quote request">×</button></div>
-        {!submitted ? <><div className="eyebrow">DEMO QUOTE REQUEST</div><h2 id="group-modal-title">Prepare a group quote</h2><p className="group-modal-intro">Create a sample request summary. It will not be sent to an airline or create a booking.</p>
+        {!submitted ? <><div className="eyebrow">GROUP QUOTE REQUEST</div><h2 id="group-modal-title">Prepare a group quote</h2><p className="group-modal-intro">Create a request draft for review. It won’t be sent to an airline from this page.</p>
           <form onSubmit={submitRequest}>
             <label className="group-form-label">Pool<select value={selectedId} onChange={(event) => setSelectedId(event.target.value)}>{pools.map((pool) => <option value={pool.id} key={pool.id}>{pool.route} · {pool.date}</option>)}</select></label>
             <div className="group-form-row"><label className="group-form-label">Travel date<input value={selectedPool.date} readOnly /></label><label className="group-form-label">Interested travelers<input value={selectedPool.members} readOnly /></label></div>
             <label className="group-form-label">Contact email<input type="email" value={contact} onChange={(event) => setContact(event.target.value)} placeholder="organizer@example.com" required /></label>
             <label className="group-form-label">Notes for the quote team <span>(optional)</span><textarea value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Flexible times, baggage needs, or other group preferences" rows={3} /></label>
-            <div className="group-modal-disclaimer"><ShieldCheck size={14} /><span>This only creates a visible sample status in this browser. No message, payment, or reservation is made.</span></div>
-            <div className="group-modal-actions"><button className="group-modal-cancel" type="button" onClick={resetRequest}>Cancel</button><button className="group-modal-submit" type="submit"><Send size={14} /> Create demo request</button></div>
+            <div className="group-modal-disclaimer"><ShieldCheck size={14} /><span>This saves a local draft only. No email, payment, or reservation is created.</span></div>
+            <div className="group-modal-actions"><button className="group-modal-cancel" type="button" onClick={resetRequest}>Cancel</button><button className="group-modal-submit" type="submit"><Send size={14} /> Prepare request</button></div>
           </form>
-        </> : <div className="group-request-success"><div className="request-success-icon"><CheckCircle2 size={24} /></div><div className="eyebrow">DEMO RECORD CREATED</div><h2 id="group-modal-title">Request prepared</h2><p>Reference <strong>{requestId}</strong> is attached to <strong>{selectedPool.route}</strong>.</p><div className="success-status-card"><span>Status</span><strong><i /> Prepared locally · not sent</strong></div><div className="group-modal-disclaimer"><ShieldCheck size={14} /><span>No airline was contacted. No fare, seat, PNR, or booking has been created.</span></div><button className="group-modal-submit full" onClick={resetRequest}>Done</button></div>}
+        </> : <div className="group-request-success"><div className="request-success-icon"><CheckCircle2 size={24} /></div><div className="eyebrow">REQUEST DRAFT CREATED</div><h2 id="group-modal-title">Request prepared</h2><p>Reference <strong>{requestId}</strong> is attached to <strong>{selectedPool.route}</strong>.</p><div className="success-status-card"><span>Status</span><strong><i /> Draft saved · not sent</strong></div><div className="group-modal-disclaimer"><ShieldCheck size={14} /><span>No airline was contacted. No fare, seat, PNR, or booking has been created.</span></div><button className="group-modal-submit full" onClick={resetRequest}>Done</button></div>}
       </section></div>}
     </div>
   );

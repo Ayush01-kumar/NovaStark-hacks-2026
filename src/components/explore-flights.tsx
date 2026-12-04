@@ -43,7 +43,7 @@ const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 const readableDate = (value: string) => new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short" }).format(new Date(`${value}T12:00:00`));
 
 function SourceLabel({ source }: { source: FareSource }) {
-  return <span className={`source-label ${source}`}><i />{source === "live" ? "Live fare" : "Sample fare"}</span>;
+  return <span className={`source-label ${source}`}><i />{source === "live" ? "Live fare" : "Planning estimate"}</span>;
 }
 
 function PoolResult({ pool }: { pool: Pool }) {
@@ -58,10 +58,10 @@ function PoolResult({ pool }: { pool: Pool }) {
         <div className="pool-count-pill"><Users size={14} /><strong>{pool.joined}<span>/{pool.goal}</span></strong><small>in this pool</small></div>
       </div>
       <div className="search-pool-meta"><span><CalendarDays size={14} />{readableDate(pool.date)}</span><i /><span><Clock3 size={14} />{pool.timeWindow} · {pool.timeRange}</span></div>
-      <div className="search-pool-progress"><div className="search-progress-track"><span style={{ width: `${progress}%` }} /></div><div><span>{remaining ? `${remaining} more to this pool’s goal` : "Pool goal reached"}</span><span>Demo pool goal</span></div></div>
+      <div className="search-pool-progress"><div className="search-progress-track"><span style={{ width: `${progress}%` }} /></div><div><span>{remaining ? `${remaining} more to this pool’s goal` : "Pool goal reached"}</span><span>Coordination target</span></div></div>
       <div className="search-pool-bottom">
         <div className="pool-quote-status"><span className={`quote-status-dot ${pool.mood}`} /><div><strong>{pool.quoteStatus}</strong><small>Airline terms and price require confirmation</small></div></div>
-        <div className="sample-fare-block"><SourceLabel source={pool.source} /><strong>{money(pool.sampleFare)}</strong><small>example one-way fare</small></div>
+        <div className="sample-fare-block"><SourceLabel source={pool.source} /><strong>{money(pool.sampleFare)}</strong><small>per traveler · one way</small></div>
       </div>
       <Link className="pool-view-link" href="/"><span>View pool overview</span><ArrowRight size={15} /></Link>
     </article>
@@ -104,7 +104,7 @@ export function ExploreFlights() {
       </div>
 
       <section className="card flight-search-card">
-        <div className="search-card-heading"><div><div className="eyebrow">START WITH THE JOURNEY</div><h2>Where are you headed?</h2></div><div className="search-example-note"><Info size={14} /><span>Demo search · sample pools</span></div></div>
+        <div className="search-card-heading"><div><div className="eyebrow">START WITH THE JOURNEY</div><h2>Where are you headed?</h2></div><div className="search-example-note"><Info size={14} /><span>Route & date search</span></div></div>
         <form onSubmit={submitSearch}>
           <div className="search-fields-row">
             <label className="search-field airport-field"><span>FROM</span><div className="airport-input"><MapPin size={16} /><select value={origin} onChange={(event) => setOrigin(event.target.value)} aria-label="Origin airport">{airports.map((airport) => <option value={airport.code} key={airport.code}>{airport.code} · {airport.city}</option>)}</select></div></label>
@@ -122,14 +122,14 @@ export function ExploreFlights() {
         </form>
       </section>
 
-      <div className="data-source-banner"><div className="data-source-icon"><Info size={16} /></div><div><strong>Showing sample flight and fare data</strong><span>Live flight search isn’t connected yet. Sample fares are for interface demonstration only; airline prices and group quotes need confirmation.</span></div><span className="data-source-chip"><i /> SAMPLE MODE</span></div>
+      <div className="data-source-banner"><div className="data-source-icon"><Info size={16} /></div><div><strong>Indicative planning results</strong><span>Live flight search is not connected. Verify schedules, prices, and availability with the airline before making plans.</span></div><span className="data-source-chip"><i /> PREVIEW</span></div>
 
       <section className="search-results-section">
         <div className="results-heading"><div><div className="eyebrow">MATCHED FOR YOUR SEARCH</div><h2>{results.length ? `${results.length} ${results.length === 1 ? "pool" : "pools"} to explore` : "No pools match those details yet"}</h2><p>{searched ? `Showing matches for ${filters.origin} → ${filters.destination} · ${readableDate(filters.date)} · ${filters.timeWindow === "Any time" ? "any time" : filters.timeWindow.toLowerCase()}.` : "Explore people traveling on your route and date."}</p></div>{results.length > 0 && <span className="result-count-chip">{results.length} matches</span>}</div>
-        {results.length > 0 ? <div className="search-results-grid">{results.map((pool) => <PoolResult pool={pool} key={pool.id} />)}</div> : <div className="empty-search-state"><div className="empty-search-icon"><Search size={21} /></div><div><strong>No demo pools for this search</strong><span>Try another date or time window. You can still create a pool for your trip in a later step.</span></div></div>}
+        {results.length > 0 ? <div className="search-results-grid">{results.map((pool) => <PoolResult pool={pool} key={pool.id} />)}</div> : <div className="empty-search-state"><div className="empty-search-icon"><Search size={21} /></div><div><strong>No pools for this search</strong><span>Try another date or time window. You can still create a pool for your trip in a later step.</span></div></div>}
       </section>
 
-      <section className="fare-clarity-card"><div className="fare-clarity-icon"><Check size={15} /></div><div><strong>Clear fares, no surprises.</strong><span>Sample fares are marked on each result. When live search is added, we’ll show its source and retrieval time. Group fares and airline perks appear as confirmed only after an airline or partner verifies them.</span></div><div className="fare-clarity-aside"><strong>{partySize}</strong><span>{Number(partySize) === 1 ? "traveler" : "travelers"} in your party</span><i /><strong>{baggage || "0"} kg</strong><span>planned baggage</span></div></section>
+      <section className="fare-clarity-card"><div className="fare-clarity-icon"><Check size={15} /></div><div><strong>Clear fares, no surprises.</strong><span>These are planning estimates, not bookable fares. Group pricing and airline perks are shown as confirmed only after the airline or partner verifies them.</span></div><div className="fare-clarity-aside"><strong>{partySize}</strong><span>{Number(partySize) === 1 ? "traveler" : "travelers"} in your party</span><i /><strong>{baggage || "0"} kg</strong><span>planned baggage</span></div></section>
     </>
   );
 }
