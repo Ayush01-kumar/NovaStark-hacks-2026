@@ -1,10 +1,5 @@
-import { AppShell } from "@/components/app-shell";
-import { PoolCommandRoom } from "@/components/pool-command-room";
+import { LandingPage } from "@/components/landing-page";
 
-export default function Home() {
-  return (
-    <AppShell active="pools" breadcrumb="Winter break to Delhi">
-      <PoolCommandRoom />
-    </AppShell>
-  );
+export default function HomePage() {
+  return <LandingPage />;
 }

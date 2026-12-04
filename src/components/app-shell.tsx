@@ -32,7 +32,7 @@ function BrandMark() {
 function Sidebar({ active }: { active: AppShellProps["active"] }) {
   const items = [
     { label: "Explore flights", icon: Compass, href: "/explore", key: "explore" },
-    { label: "My pools", icon: Users, href: "/", key: "pools", count: "2" },
+    { label: "My pools", icon: Users, href: "/dashboard", key: "pools", count: "2" },
     { label: "Group desk", icon: Building2, href: "/group-desk", key: "desk" },
     { label: "Split & pay", icon: ArrowUpDown, href: "/wallet", key: "wallet" },
     { label: "Perks & offers", icon: Gift, href: "#perks", key: "perks" },
@@ -40,7 +40,7 @@ function Sidebar({ active }: { active: AppShellProps["active"] }) {
 
   return (
     <aside className="sidebar">
-      <Link className="brand-link" href="/" aria-label="FarePool home"><BrandMark /></Link>
+      <Link className="brand-link" href="/dashboard" aria-label="FarePool dashboard"><BrandMark /></Link>
       <div className="workspace-switcher">
         <div className="workspace-avatar">A</div>
         <div className="workspace-copy"><strong>Ayush’s trips</strong><span>Personal workspace</span></div>
@@ -85,7 +85,7 @@ export function AppShell({ active, breadcrumb, children }: AppShellProps) {
       </main>
       <nav className="mobile-nav" aria-label="Mobile navigation">
         <Link href="/explore" className={active === "explore" ? "mobile-active" : ""}><Compass size={18} /><span>Explore</span></Link>
-        <Link href="/" className={active === "pools" ? "mobile-active" : ""}><Users size={18} /><span>My pools</span></Link>
+        <Link href="/dashboard" className={active === "pools" ? "mobile-active" : ""}><Users size={18} /><span>My pools</span></Link>
         <Link href="/group-desk" className={active === "desk" ? "mobile-active" : ""}><Building2 size={18} /><span>Group desk</span></Link>
         <Link href="/wallet" className={active === "wallet" ? "mobile-active" : ""}><Wallet size={18} /><span>Wallet</span></Link>
         <a href="#perks"><CreditCard size={18} /><span>Perks</span></a>

@@ -23,6 +23,7 @@ type Pool = {
 };
 
 const samplePools: Pool[] = [
+  { id: "pat-del-morning", origin: "PAT", destination: "DEL", date: "2026-12-16", timeWindow: "Morning", timeRange: "06:00–11:00", joined: 8, goal: 12, sampleFare: 7850, source: "sample", quoteStatus: "Group quote pending", mood: "blue" },
   { id: "bom-del-morning", origin: "BOM", destination: "DEL", date: "2026-12-18", timeWindow: "Morning", timeRange: "06:00–11:00", joined: 14, goal: 20, sampleFare: 7850, source: "sample", quoteStatus: "Group quote pending", mood: "green" },
   { id: "bom-del-evening", origin: "BOM", destination: "DEL", date: "2026-12-18", timeWindow: "Evening", timeRange: "17:00–23:00", joined: 6, goal: 10, sampleFare: 8420, source: "sample", quoteStatus: "Request quote when ready", mood: "blue" },
   { id: "pnq-del-afternoon", origin: "PNQ", destination: "DEL", date: "2026-12-19", timeWindow: "Afternoon", timeRange: "11:00–17:00", joined: 8, goal: 10, sampleFare: 6980, source: "sample", quoteStatus: "Group quote pending", mood: "blue" },
@@ -63,20 +64,22 @@ function PoolResult({ pool }: { pool: Pool }) {
         <div className="pool-quote-status"><span className={`quote-status-dot ${pool.mood}`} /><div><strong>{pool.quoteStatus}</strong><small>Airline terms and price require confirmation</small></div></div>
         <div className="sample-fare-block"><SourceLabel source={pool.source} /><strong>{money(pool.sampleFare)}</strong><small>per traveler · one way</small></div>
       </div>
-      <Link className="pool-view-link" href="/"><span>View pool overview</span><ArrowRight size={15} /></Link>
+      <Link className="pool-view-link" href="/dashboard"><span>View pool overview</span><ArrowRight size={15} /></Link>
     </article>
   );
 }
 
-export function ExploreFlights() {
-  const [origin, setOrigin] = useState("BOM");
-  const [destination, setDestination] = useState("DEL");
-  const [date, setDate] = useState("2026-12-18");
-  const [timeWindow, setTimeWindow] = useState<TimeWindow | "Any time">("Morning");
+type InitialSearch = { origin: string; destination: string; date: string; timeWindow: TimeWindow | "Any time" };
+
+export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearch }) {
+  const [origin, setOrigin] = useState(initialSearch?.origin ?? "BOM");
+  const [destination, setDestination] = useState(initialSearch?.destination ?? "DEL");
+  const [date, setDate] = useState(initialSearch?.date ?? "2026-12-18");
+  const [timeWindow, setTimeWindow] = useState<TimeWindow | "Any time">(initialSearch?.timeWindow ?? "Morning");
   const [partySize, setPartySize] = useState("1");
   const [baggage, setBaggage] = useState("15");
-  const [filters, setFilters] = useState({ origin: "BOM", destination: "DEL", date: "2026-12-18", timeWindow: "Morning" as TimeWindow | "Any time" });
-  const [searched, setSearched] = useState(false);
+  const [filters, setFilters] = useState({ origin: initialSearch?.origin ?? "BOM", destination: initialSearch?.destination ?? "DEL", date: initialSearch?.date ?? "2026-12-18", timeWindow: initialSearch?.timeWindow ?? "Morning" });
+  const [searched, setSearched] = useState(Boolean(initialSearch));
 
   const results = useMemo(() => samplePools.filter((pool) =>
     pool.origin === filters.origin &&

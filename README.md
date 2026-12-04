@@ -1,6 +1,6 @@
 # FarePool
 
-FarePool is a responsive group travel coordination prototype for NovaStark Hacks 2026. It helps a group compare sample flight options, coordinate preferences, and prepare a group quote request for review.
+FarePool is a responsive group travel coordination prototype for NovaStark Hacks 2026. The public landing page introduces the product, the account page previews sign-up and log-in, and the app helps groups explore routes, coordinate preferences, and prepare a quote request.
 
 > **Prototype notice:** This project does not connect to airline inventory, send quote requests, reserve seats, issue tickets or PNRs, arrange cabs, or collect or move money. Flight options, fares, travelers, pool counts, and wallet activity are sample data. The wallet and quote request screens only change local demo state in the browser.
 
@@ -15,14 +15,17 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). If port 3000 is already in use, Next.js will show the alternate local address in the terminal.
 
-## Demo walkthrough
+## App walkthrough
 
-The quickest presentation path takes about two minutes:
+Start at the public landing page (`/`). The quickest presentation path takes about two minutes:
 
-1. **Explore flights** (`/explore`): search a route and date, adjust the time filter, and point out the sample-data label on results.
-2. **My pools** (`/`): show the pool milestones and flight poll. Choose **Simulate +3 flyers** to demonstrate the progress update, then show the baggage planner, cab interest matching, and conditional perk statuses.
-3. **Group desk** (`/group-desk`): select a pool and choose **Prepare quote request**. Use a demo email such as `demo@example.com`, then create the request. The resulting status says **Prepared locally · not sent**; no airline receives it.
-4. **Demo wallet** (`/wallet`): choose **Simulate refundable hold**, then **Simulate pool expiry & refund**. The ledger and pass update to show the demo states. No payment is taken, and the pass is not a ticket or PNR.
+1. **Landing page** (`/`): try the route/date search or use **Explore available pools**.
+2. **Explore flights** (`/explore`): search a route and date, adjust the time filter, and review indicative planning fares.
+3. **My pools** (`/dashboard`): show the group milestones and flight poll. Choose **Preview +3 travelers**, then show the baggage planner, cab interest matching, and conditional perk statuses.
+4. **Group desk** (`/group-desk`): prepare a request draft. It stays on the page and is not sent to an airline.
+5. **Wallet** (`/wallet`): preview the hold and refund states. No payment is taken, and the trip summary is not a ticket or PNR.
+
+The sign-up and log-in screen is at `/auth`. Its form is a visual flow only: authentication is not connected, and it does not create accounts or store passwords.
 
 All displayed counts and request IDs are illustrative. The page state resets when you reload.
 
@@ -40,7 +43,7 @@ Then open [http://localhost:3000](http://localhost:3000). Keep the development s
 1. Push this repository to GitHub and import it in Vercel.
 2. Keep the detected **Next.js** framework preset and default build settings. Vercel detects the `package-lock.json` and installs with npm.
 3. Add no environment variables for this prototype; it has no API keys or live service connections.
-4. Deploy and open the generated URL. Walk through `/explore`, `/`, `/group-desk`, and `/wallet` using the demo steps above.
+4. Deploy and open the generated URL. Walk through `/`, `/auth`, `/explore`, `/dashboard`, `/group-desk`, and `/wallet` using the app steps above.
 
 The project uses Next.js App Router, React, TypeScript, Tailwind CSS, and Lucide icons. Its build command is `npm run build`.
 
@@ -48,6 +51,7 @@ The project uses Next.js App Router, React, TypeScript, Tailwind CSS, and Lucide
 
 - Search results and fares are sample data; there is no live flight API connection.
 - Pool membership, votes, and request statuses are in-browser prototype interactions, not shared across devices.
+- Sign-up and log-in screens do not create accounts until an authentication provider is configured.
 - A prepared group quote is not transmitted to an airline or travel provider.
 - Deposit and refund actions are simulations. No payment provider, escrow, wallet balance, or refund is connected.
 - Airline group sizes, discounts, baggage rules, seats, lounge access, and other benefits require confirmation from the airline or partner for the specific itinerary.

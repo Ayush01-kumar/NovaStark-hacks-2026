@@ -1,0 +1,79 @@
+"use client";
+
+import Link from "next/link";
+import { useState, type FormEvent } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BadgeCheck,
+  Check,
+  Eye,
+  EyeOff,
+  Luggage,
+  Plane,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+
+type AuthMode = "signup" | "login";
+
+function AuthBrand() {
+  return <Link className="public-brand" href="/" aria-label="Back to FarePool home"><span className="brand-mark"><Plane size={16} strokeWidth={2.4} /></span><span className="public-brand-copy"><strong>farepool<span>.</span></strong><small>GROUP TRAVEL</small></span></Link>;
+}
+
+export function AuthPage({ initialMode }: { initialMode: AuthMode }) {
+  const [mode, setMode] = useState<AuthMode>(initialMode);
+  const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [notice, setNotice] = useState("");
+  const studentEmail = /\.(edu|ac\.in)$/i.test(email.trim().split("@").at(-1) ?? "");
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setNotice(mode === "signup"
+      ? "Account creation is not connected yet. No account was created and your password was not saved."
+      : "Sign-in is not connected yet. No credentials were checked or saved.");
+  }
+
+  return (
+    <main className="auth-page">
+      <section className="auth-story-panel">
+        <header className="auth-public-header"><AuthBrand /><Link href="/" className="auth-back-link"><ArrowLeft size={14} /> Back to home</Link></header>
+        <div className="auth-story-content">
+          <div className="landing-kicker"><span className="kicker-mark"><Users size={13} /></span> A SHARED PLAN FOR THE WAY THERE</div>
+          <h1>Travel better<br /><span>when you plan together.</span></h1>
+          <p>Bring your group around one itinerary, then review the real terms before anyone books.</p>
+          <div className="auth-value-list">
+            <div><span><Check size={13} /></span><div><strong>Find people on your route</strong><small>Explore group interest around your travel dates.</small></div></div>
+            <div><span><Check size={13} /></span><div><strong>Coordinate the details</strong><small>Keep preferences and baggage plans together.</small></div></div>
+            <div><span><Check size={13} /></span><div><strong>Review offers with care</strong><small>Airline pricing and benefits are confirmed by the provider.</small></div></div>
+          </div>
+          <div className="auth-story-card"><div className="auth-story-card-icon"><Luggage size={17} /></div><div><span>TRAVEL, COORDINATED</span><strong>One route. Shared preferences.<br />Clear next steps.</strong></div><div className="auth-story-route"><span>PAT</span><i /><Plane size={14} /><i /><span>DEL</span></div></div>
+        </div>
+        <div className="auth-story-footer"><ShieldCheck size={14} /><span>No airline perks or group rates are promised before provider confirmation.</span></div>
+      </section>
+
+      <section className="auth-form-panel">
+        <div className="auth-form-card">
+          <div className="auth-mode-switch" role="tablist" aria-label="Account access">
+            <button type="button" role="tab" aria-selected={mode === "signup"} className={mode === "signup" ? "selected" : ""} onClick={() => { setMode("signup"); setNotice(""); }}>Create account</button>
+            <button type="button" role="tab" aria-selected={mode === "login"} className={mode === "login" ? "selected" : ""} onClick={() => { setMode("login"); setNotice(""); }}>Log in</button>
+          </div>
+          <div className="auth-form-heading"><div className="eyebrow">YOUR FAREPOOL ACCOUNT</div><h2>{mode === "signup" ? "Create your account" : "Welcome back"}</h2><p>{mode === "signup" ? "Start organizing your next group trip." : "Log in to pick up where your group left off."}</p></div>
+          <form className="auth-fields" onSubmit={submit}>
+            {mode === "signup" && <label>Full name<input name="name" type="text" autoComplete="name" placeholder="Name as on your travel document" required /></label>}
+            {mode === "signup" && <label>Mobile number <span className="auth-optional">OPTIONAL</span><input name="mobile" type="tel" autoComplete="tel" placeholder="+91 98765 43210" /></label>}
+            <label>Email address<div className="auth-email-wrap"><input name="email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required />{mode === "signup" && studentEmail && <span className="student-email-badge"><BadgeCheck size={12} /> Academic domain</span>}</div></label>
+            <label>Password<div className="auth-password-wrap"><input name="password" type={showPassword ? "text" : "password"} autoComplete={mode === "signup" ? "new-password" : "current-password"} placeholder={mode === "signup" ? "At least 8 characters" : "Enter your password"} minLength={mode === "signup" ? 8 : undefined} required /><button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? <EyeOff size={15} /> : <Eye size={15} />}</button></div></label>
+            <button className="auth-submit-button" type="submit">{mode === "signup" ? "Create account" : "Log in"}<ArrowRight size={15} /></button>
+            <p className="auth-connection-note" role="status">{notice || "Account sign-in is not connected yet. This form does not create or verify accounts."}</p>
+          </form>
+          <div className="auth-form-divider"><span /> <small>SECURE ACCOUNT ACCESS</small> <span /></div>
+          <div className="auth-security-note"><ShieldCheck size={15} /><p>Your password is never sent or stored by this page. Authentication must be connected before accounts can be created.</p></div>
+          <p className="auth-mode-footer">{mode === "signup" ? "Already have an account?" : "New to FarePool?"} <button type="button" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setNotice(""); }}>{mode === "signup" ? "Log in" : "Create an account"}</button></p>
+        </div>
+        <footer className="auth-legal-footer"><Link href="/">FarePool</Link><span>Group travel coordination</span><span>© 2026</span></footer>
+      </section>
+    </main>
+  );
+}
