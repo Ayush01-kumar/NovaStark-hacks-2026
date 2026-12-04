@@ -45,7 +45,7 @@ const footerColumns = [
   {
     title: "Help & account",
     links: [
-      { label: "How it works", href: "#how-it-works" },
+      { label: "How it works", href: "/#how-it-works" },
       { label: "Visit group desk", href: "/group-desk" },
       { label: "Create an account", href: "/auth?mode=signup" },
       { label: "Log in", href: "/auth?mode=login" },

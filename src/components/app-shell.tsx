@@ -13,6 +13,7 @@ import {
   Wallet,
 } from "lucide-react";
 import Link from "next/link";
+import { SiteFooter } from "@/components/site-footer";
 
 type AppShellProps = {
   active: "explore" | "pools" | "wallet" | "desk" | "perks";
@@ -82,6 +83,7 @@ export function AppShell({ active, breadcrumb, children }: AppShellProps) {
           <div className="topbar-actions"><div className="demo-pill"><span /> PREVIEW</div><button className="icon-button" aria-label="Notifications"><Bell size={17} /><i /></button><div className="top-avatar">AR</div></div>
         </header>
         <div className="dashboard-content">{children}<footer className="dashboard-footer"><span>FarePool · Preview environment</span><span><Compass size={13} /> Live provider connections are required for booking</span><span>© 2026 FarePool</span></footer></div>
+        <SiteFooter />
       </main>
       <nav className="mobile-nav" aria-label="Mobile navigation">
         <Link href="/explore" className={active === "explore" ? "mobile-active" : ""}><Compass size={18} /><span>Explore</span></Link>

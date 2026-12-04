@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import { SiteFooter } from "@/components/site-footer";
 
 type AuthMode = "signup" | "login";
 
@@ -36,6 +37,7 @@ export function AuthPage({ initialMode }: { initialMode: AuthMode }) {
   }
 
   return (
+    <>
     <main className="auth-page">
       <section className="auth-story-panel">
         <header className="auth-public-header"><AuthBrand /><Link href="/" className="auth-back-link"><ArrowLeft size={14} /> Back to home</Link></header>
@@ -75,5 +77,7 @@ export function AuthPage({ initialMode }: { initialMode: AuthMode }) {
         <footer className="auth-legal-footer"><Link href="/">FarePool</Link><span>Group travel coordination</span><span>© 2026</span></footer>
       </section>
     </main>
+    <SiteFooter />
+    </>
   );
 }
