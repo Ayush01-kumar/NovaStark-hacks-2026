@@ -350,18 +350,30 @@ h1 span { color: var(--gold); font-size: 17px; vertical-align: 4px; }
 .explore-page-heading p { margin-bottom: 0; color: #8c97a9; font-size: 10px; }
 .explore-trust-note { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; padding: 9px 11px; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; color: #8da0ba; background: rgba(255,255,255,.025); font-size: 8px; line-height: 1.5; }
 .explore-trust-note svg { color: #70b3ff; }
-.flight-search-card { padding: 19px; }
+.flight-search-card { position: relative; z-index: 2; padding: 19px; overflow: visible; }
 .search-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .search-card-heading h2, .results-heading h2 { margin: 5px 0 0; color: #f1f5fa; font-size: 15px; font-weight: 650; letter-spacing: -.35px; }
 .search-example-note { display: flex; align-items: center; gap: 6px; color: #8291a6; font-size: 8px; }
 .search-example-note svg { color: #72aef0; }
 .search-fields-row { display: grid; grid-template-columns: minmax(130px, 1fr) 28px minmax(130px, 1fr) minmax(140px, 1fr) minmax(135px, .9fr); align-items: end; gap: 9px; }
 .search-field { display: grid; gap: 7px; min-width: 0; }
-.search-field > span { color: #738198; font-family: var(--mono); font-size: 8px; font-weight: 550; letter-spacing: .8px; }
+.search-field > span, .search-field > label { color: #738198; font-family: var(--mono); font-size: 8px; font-weight: 550; letter-spacing: .8px; }
 .airport-input, .plain-input { display: flex; align-items: center; gap: 8px; height: 41px; min-width: 0; padding: 0 10px; border: 1px solid rgba(255,255,255,.085); border-radius: 10px; color: #7daee5; background: rgba(4,8,15,.43); transition: .18s ease; }
 .airport-input:focus-within, .plain-input:focus-within { border-color: rgba(59,130,246,.5); box-shadow: 0 0 0 3px rgba(59,130,246,.1); }
 .airport-input select, .plain-input select, .plain-input input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; color: #dce6f2; background: transparent; font: inherit; font-size: 9px; }
 .airport-input select option, .plain-input select option, .compact-field select option { color: #e5edf8; background: #101725; }
+.airport-combobox { position: relative; z-index: 3; }
+.airport-combobox input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; color: #dce6f2; background: transparent; font: inherit; font-size: 9px; }
+.airport-combobox input::placeholder { color: #718096; }
+.airport-suggestions { position: absolute; top: calc(100% + 7px); left: -1px; z-index: 30; width: max(100%, 240px); max-height: 270px; overflow-y: auto; padding: 5px; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; background: #111925; box-shadow: 0 16px 36px rgba(0,0,0,.48); }
+.airport-suggestion { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; border: 0; border-radius: 8px; color: #dce6f2; text-align: left; background: transparent; cursor: pointer; }
+.airport-suggestion:hover, .airport-suggestion.highlighted { background: rgba(37,99,235,.24); }
+.airport-suggestion-code { flex: 0 0 42px; color: #8fc1ff; font-family: var(--mono); font-size: 9px; font-weight: 700; }
+.airport-suggestion-copy { display: grid; gap: 2px; min-width: 0; }
+.airport-suggestion-copy strong { overflow: hidden; font-size: 9px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.airport-suggestion-copy small { overflow: hidden; color: #8391a6; font-size: 7px; text-overflow: ellipsis; white-space: nowrap; }
+.airport-no-suggestions { padding: 11px 9px; color: #91a0b5; font-size: 8px; line-height: 1.5; }
+.airport-search-error { margin: 8px 0 0; color: #f0a1a1; font-size: 8px; }
 .plain-input input[type="date"] { color-scheme: dark; }
 .swap-airports { display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 6px; border: 1px solid rgba(255,255,255,.08); border-radius: 9px; color: #91a2b9; background: rgba(255,255,255,.03); cursor: pointer; transition: .18s ease; }
 .swap-airports:hover { color: #b9dcff; border-color: rgba(59,130,246,.32); background: rgba(59,130,246,.08); }
@@ -471,7 +483,7 @@ h1 span { color: var(--gold); font-size: 17px; vertical-align: 4px; }
   .search-fields-row { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); gap: 7px; }
   .airport-field { min-width: 0; }
   .airport-input, .plain-input { height: 39px; gap: 6px; padding: 0 8px; }
-  .airport-input select, .plain-input input, .plain-input select { font-size: 8px; }
+  .airport-input select, .airport-combobox input, .plain-input input, .plain-input select { font-size: 8px; }
   .airport-input svg, .plain-input svg { width: 14px; }
   .date-field { grid-column: 1 / span 2; }
   .time-field { grid-column: 3; }
