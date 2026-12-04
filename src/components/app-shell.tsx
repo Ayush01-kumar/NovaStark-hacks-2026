@@ -15,7 +15,7 @@ import {
 import Link from "next/link";
 
 type AppShellProps = {
-  active: "explore" | "pools" | "wallet" | "desk";
+  active: "explore" | "pools" | "wallet" | "desk" | "perks";
   breadcrumb: string;
   children: React.ReactNode;
 };
@@ -35,7 +35,7 @@ function Sidebar({ active }: { active: AppShellProps["active"] }) {
     { label: "My pools", icon: Users, href: "/dashboard", key: "pools", count: "2" },
     { label: "Group desk", icon: Building2, href: "/group-desk", key: "desk" },
     { label: "Split & pay", icon: ArrowUpDown, href: "/wallet", key: "wallet" },
-    { label: "Perks & offers", icon: Gift, href: "/dashboard#perks", key: "perks" },
+    { label: "Perks & offers", icon: Gift, href: "/perks", key: "perks" },
   ];
 
   return (
@@ -78,7 +78,7 @@ export function AppShell({ active, breadcrumb, children }: AppShellProps) {
       <Sidebar active={active} />
       <main className="main-column">
         <header className="topbar">
-          <div className="breadcrumb"><span>{active === "explore" ? "Explore flights" : active === "wallet" ? "Split & pay" : active === "desk" ? "Group desk" : "My pools"}</span><span className="breadcrumb-slash">/</span><strong>{breadcrumb}</strong></div>
+          <div className="breadcrumb"><span>{active === "explore" ? "Explore flights" : active === "wallet" ? "Split & pay" : active === "desk" ? "Group desk" : active === "perks" ? "Perks & offers" : "My pools"}</span><span className="breadcrumb-slash">/</span><strong>{breadcrumb}</strong></div>
           <div className="topbar-actions"><div className="demo-pill"><span /> PREVIEW</div><button className="icon-button" aria-label="Notifications"><Bell size={17} /><i /></button><div className="top-avatar">AR</div></div>
         </header>
         <div className="dashboard-content">{children}<footer className="dashboard-footer"><span>FarePool · Preview environment</span><span><Compass size={13} /> Live provider connections are required for booking</span><span>© 2026 FarePool</span></footer></div>
@@ -88,7 +88,7 @@ export function AppShell({ active, breadcrumb, children }: AppShellProps) {
         <Link href="/dashboard" className={active === "pools" ? "mobile-active" : ""}><Users size={18} /><span>My pools</span></Link>
         <Link href="/group-desk" className={active === "desk" ? "mobile-active" : ""}><Building2 size={18} /><span>Group desk</span></Link>
         <Link href="/wallet" className={active === "wallet" ? "mobile-active" : ""}><Wallet size={18} /><span>Wallet</span></Link>
-        <Link href="/dashboard#perks"><CreditCard size={18} /><span>Perks</span></Link>
+        <Link href="/perks" className={active === "perks" ? "mobile-active" : ""}><CreditCard size={18} /><span>Perks</span></Link>
       </nav>
     </div>
   );
