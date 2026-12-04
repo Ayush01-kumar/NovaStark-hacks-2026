@@ -96,7 +96,7 @@ export function SiteFooter() {
           </Link>
 
           <div className="footer-follow"><span>FOLLOW FAREPOOL</span><div className="footer-social-chips" aria-label="Social profiles are not connected in this preview">
-            <span><b className="footer-social-letter instagram-mark">◎</b> Instagram</span><span><b className="footer-social-letter linkedin-mark">in</b> LinkedIn</span><span><MessageCircle size={12} /> Community</span>
+            <span><img className="footer-social-icon" src="/social/instagram.svg" alt="" /> Instagram</span><span><b className="footer-social-letter linkedin-mark">in</b> LinkedIn</span><span><img className="footer-social-icon" src="/social/whatsapp.svg" alt="" /> WhatsApp Community</span>
           </div><small>Social profiles aren’t connected yet.</small></div>
         </div>
 
