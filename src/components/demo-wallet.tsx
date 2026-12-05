@@ -35,7 +35,7 @@ function DemoPass({ state }: { state: DemoState }) {
       <div className="demo-pass-header"><div className="demo-pass-brand"><div className="brand-mark"><Plane size={14} /></div><strong>farepool<span>.</span></strong></div><span className="demo-pass-stamp">TRIP SUMMARY</span></div>
       <div className="demo-pass-banner">NOT A TICKET · NOT A PNR</div>
       <div className="demo-pass-route"><div><span>FROM</span><strong>BOM</strong><small>Mumbai</small></div><div className="demo-pass-path"><span /><Plane size={18} /><span /></div><div><span>TO</span><strong>DEL</strong><small>New Delhi</small></div></div>
-      <div className="demo-pass-details"><div><span>TRAVEL DATE</span><strong>18 Dec 2026</strong></div><div><span>TIME WINDOW</span><strong>Morning</strong></div><div><span>POOL STATUS</span><strong>{state === "refunded" ? "Refund previewed" : state === "held" ? "Hold preview active" : "Group quote pending"}</strong></div><div><span>REFERENCE</span><strong className="demo-pass-reference">FP-PLAN-1812</strong></div></div>
+      <div className="demo-pass-details"><div><span>TRAVEL DATE</span><strong>18 Dec 2026</strong></div><div><span>TIME WINDOW</span><strong>06:00–11:00 AM</strong></div><div><span>POOL STATUS</span><strong>{state === "refunded" ? "Refund previewed" : state === "held" ? "Hold preview active" : "Group quote pending"}</strong></div><div><span>REFERENCE</span><strong className="demo-pass-reference">FP-PLAN-1812</strong></div></div>
       <div className="demo-pass-separator"><i /><span /><i /></div>
       <div className="demo-pass-footer"><div><strong>Group trip plan</strong><span>Traveler coordination summary</span><small>No airline booking has been made.</small></div><div className="demo-code" aria-label="Decorative code graphic, not scannable">{qrPattern.map((filled, index) => <i className={filled ? "filled" : ""} key={index} />)}</div></div>
       <div className="demo-pass-bottom"><ShieldCheck size={13} /><span>Planning summary · no travel authorization</span></div>
@@ -119,7 +119,7 @@ export function DemoWallet() {
           <section className="card wallet-trip-summary">
             <div className="eyebrow">POOL SUMMARY</div>
             <div className="wallet-trip-route"><strong>BOM</strong><Plane size={15} /><strong>DEL</strong><span>14 / 20</span></div>
-            <p>18 Dec 2026 · Morning window</p>
+            <p>18 Dec 2026 · 06:00–11:00 AM</p>
             <div className="wallet-trip-quote"><span>Group quote</span><strong>Pending airline confirmation</strong></div>
             <div className="wallet-trip-note"><ShieldCheck size={13} /><span>No fare or seat is locked by the preview.</span></div>
           </section>

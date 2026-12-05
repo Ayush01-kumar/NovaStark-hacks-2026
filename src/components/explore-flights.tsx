@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState, type FormEvent, type KeyboardEvent } from
 import { ArrowDownUp, ArrowRight, CalendarDays, Check, Clock3, Info, Luggage, MapPin, Plane, Search, Users } from "lucide-react";
 import Link from "next/link";
 
-type TimeWindow = "Morning" | "Afternoon" | "Evening";
 type FareSource = "sample" | "live";
 
 type Pool = {
@@ -12,7 +11,6 @@ type Pool = {
   origin: string;
   destination: string;
   date: string;
-  timeWindow: TimeWindow;
   timeRange: string;
   joined: number;
   goal: number;
@@ -23,19 +21,39 @@ type Pool = {
 };
 
 const samplePools: Pool[] = [
-  { id: "pat-del-morning", origin: "PAT", destination: "DEL", date: "2026-12-16", timeWindow: "Morning", timeRange: "06:00–11:00", joined: 8, goal: 12, sampleFare: 7850, source: "sample", quoteStatus: "Group quote pending", mood: "blue" },
-  { id: "bom-del-morning", origin: "BOM", destination: "DEL", date: "2026-12-18", timeWindow: "Morning", timeRange: "06:00–11:00", joined: 14, goal: 20, sampleFare: 7850, source: "sample", quoteStatus: "Group quote pending", mood: "green" },
-  { id: "bom-del-evening", origin: "BOM", destination: "DEL", date: "2026-12-18", timeWindow: "Evening", timeRange: "17:00–23:00", joined: 6, goal: 10, sampleFare: 8420, source: "sample", quoteStatus: "Request quote when ready", mood: "blue" },
-  { id: "pnq-del-afternoon", origin: "PNQ", destination: "DEL", date: "2026-12-19", timeWindow: "Afternoon", timeRange: "11:00–17:00", joined: 8, goal: 10, sampleFare: 6980, source: "sample", quoteStatus: "Group quote pending", mood: "blue" },
-  { id: "pat-del-morning", origin: "PAT", destination: "DEL", date: "2026-12-20", timeWindow: "Morning", timeRange: "06:00–11:00", joined: 5, goal: 10, sampleFare: 7340, source: "sample", quoteStatus: "Pool forming", mood: "gold" },
-  { id: "blr-bom-evening", origin: "BLR", destination: "BOM", date: "2026-12-18", timeWindow: "Evening", timeRange: "17:00–23:00", joined: 4, goal: 9, sampleFare: 6120, source: "sample", quoteStatus: "Pool forming", mood: "green" },
-  { id: "pnq-del-morning", origin: "PNQ", destination: "DEL", date: "2026-12-19", timeWindow: "Morning", timeRange: "06:00–11:00", joined: 11, goal: 20, sampleFare: 7190, source: "sample", quoteStatus: "Group quote requested", mood: "green" },
+  { id: "pat-del-morning", origin: "PAT", destination: "DEL", date: "2026-12-16", timeRange: "06:00–11:00", joined: 8, goal: 12, sampleFare: 7850, source: "sample", quoteStatus: "Group quote pending", mood: "blue" },
+  { id: "bom-del-morning", origin: "BOM", destination: "DEL", date: "2026-12-18", timeRange: "06:00–11:00", joined: 14, goal: 20, sampleFare: 7850, source: "sample", quoteStatus: "Group quote pending", mood: "green" },
+  { id: "bom-del-evening", origin: "BOM", destination: "DEL", date: "2026-12-18", timeRange: "17:00–23:00", joined: 6, goal: 10, sampleFare: 8420, source: "sample", quoteStatus: "Request quote when ready", mood: "blue" },
+  { id: "pnq-del-afternoon", origin: "PNQ", destination: "DEL", date: "2026-12-19", timeRange: "11:00–17:00", joined: 8, goal: 10, sampleFare: 6980, source: "sample", quoteStatus: "Group quote pending", mood: "blue" },
+  { id: "pat-del-morning", origin: "PAT", destination: "DEL", date: "2026-12-20", timeRange: "06:00–11:00", joined: 5, goal: 10, sampleFare: 7340, source: "sample", quoteStatus: "Pool forming", mood: "gold" },
+  { id: "blr-bom-evening", origin: "BLR", destination: "BOM", date: "2026-12-18", timeRange: "17:00–23:00", joined: 4, goal: 9, sampleFare: 6120, source: "sample", quoteStatus: "Pool forming", mood: "green" },
+  { id: "pnq-del-morning", origin: "PNQ", destination: "DEL", date: "2026-12-19", timeRange: "06:00–11:00", joined: 11, goal: 20, sampleFare: 7190, source: "sample", quoteStatus: "Group quote requested", mood: "green" },
 ];
 
 type Airport = { code: string; city: string; region: string; country: string; name: string; size: string };
 
 const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 const readableDate = (value: string) => new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short" }).format(new Date(`${value}T12:00:00`));
+const formatClock = (value: string) => {
+  const [hour = "0", minute = "00"] = value.split(":");
+  const hourNumber = Number(hour);
+  return `${hourNumber % 12 || 12}:${minute} ${hourNumber < 12 ? "AM" : "PM"}`;
+};
+const formatClockRange = (value: string) => value.split("–").map((time) => formatClock(time.trim())).join(" – ");
+const timeInMinutes = (value: string) => {
+  const [hours, minutes] = value.split(":").map(Number);
+  return hours * 60 + minutes;
+};
+function timeRangesOverlap(searchFrom: string, searchTo: string, poolRange: string) {
+  const [poolFromValue, poolToValue] = poolRange.split("–").map((time) => time.trim());
+  let searchFromMinutes = timeInMinutes(searchFrom);
+  let searchToMinutes = timeInMinutes(searchTo);
+  let poolFromMinutes = timeInMinutes(poolFromValue);
+  let poolToMinutes = timeInMinutes(poolToValue);
+  if (searchToMinutes <= searchFromMinutes) searchToMinutes += 1440;
+  if (poolToMinutes <= poolFromMinutes) poolToMinutes += 1440;
+  return [-1440, 0, 1440].some((offset) => poolFromMinutes + offset < searchToMinutes && poolToMinutes + offset > searchFromMinutes);
+}
 const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
 const countryName = (code: string) => countryNames.of(code) ?? code;
 
@@ -107,7 +125,7 @@ function PoolResult({ pool, airports }: { pool: Pool; airports: Airport[] }) {
         <div className="search-route"><div className="route-codes"><strong>{pool.origin}</strong><span /><Plane size={14} /><span /><strong>{pool.destination}</strong></div><div className="route-cities"><span>{airports.find((airport) => airport.code === pool.origin)?.city ?? pool.origin}</span><span>{airports.find((airport) => airport.code === pool.destination)?.city ?? pool.destination}</span></div></div>
         <div className="pool-count-pill"><Users size={14} /><strong>{pool.joined}<span>/{pool.goal}</span></strong><small>in this pool</small></div>
       </div>
-      <div className="search-pool-meta"><span><CalendarDays size={14} />{readableDate(pool.date)}</span><i /><span><Clock3 size={14} />{pool.timeWindow} · {pool.timeRange}</span></div>
+      <div className="search-pool-meta"><span><CalendarDays size={14} />{readableDate(pool.date)}</span><i /><span><Clock3 size={14} />{formatClockRange(pool.timeRange)}</span></div>
       <div className="search-pool-progress"><div className="search-progress-track"><span style={{ width: `${progress}%` }} /></div><div><span>{remaining ? `${remaining} more to this pool’s goal` : "Pool goal reached"}</span><span>Coordination target</span></div></div>
       <div className="search-pool-bottom">
         <div className="pool-quote-status"><span className={`quote-status-dot ${pool.mood}`} /><div><strong>{pool.quoteStatus}</strong><small>Airline terms and price require confirmation</small></div></div>
@@ -118,7 +136,7 @@ function PoolResult({ pool, airports }: { pool: Pool; airports: Airport[] }) {
   );
 }
 
-type InitialSearch = { origin: string; destination: string; date: string; timeWindow: TimeWindow | "Any time" };
+type InitialSearch = { origin: string; destination: string; date: string; timeFrom: string; timeTo: string };
 
 export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearch }) {
   const [airportCatalog, setAirportCatalog] = useState<Airport[]>([]);
@@ -126,11 +144,12 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
   const [origin, setOrigin] = useState(initialSearch?.origin ?? "BOM");
   const [destination, setDestination] = useState(initialSearch?.destination ?? "DEL");
   const [date, setDate] = useState(initialSearch?.date ?? "2026-12-18");
-  const [timeWindow, setTimeWindow] = useState<TimeWindow | "Any time">(initialSearch?.timeWindow ?? "Morning");
+  const [timeFrom, setTimeFrom] = useState(initialSearch?.timeFrom ?? "00:00");
+  const [timeTo, setTimeTo] = useState(initialSearch?.timeTo ?? "00:00");
   const [partySize, setPartySize] = useState("1");
   const [baggage, setBaggage] = useState("15");
   const [routeError, setRouteError] = useState("");
-  const [filters, setFilters] = useState({ origin: initialSearch?.origin ?? "BOM", destination: initialSearch?.destination ?? "DEL", date: initialSearch?.date ?? "2026-12-18", timeWindow: initialSearch?.timeWindow ?? "Morning" });
+  const [filters, setFilters] = useState({ origin: initialSearch?.origin ?? "BOM", destination: initialSearch?.destination ?? "DEL", date: initialSearch?.date ?? "2026-12-18", timeFrom: initialSearch?.timeFrom ?? "00:00", timeTo: initialSearch?.timeTo ?? "00:00" });
   const [searched, setSearched] = useState(Boolean(initialSearch));
 
   useEffect(() => {
@@ -148,7 +167,7 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
     pool.origin === filters.origin &&
     pool.destination === filters.destination &&
     pool.date === filters.date &&
-    (filters.timeWindow === "Any time" || pool.timeWindow === filters.timeWindow),
+    timeRangesOverlap(filters.timeFrom, filters.timeTo, pool.timeRange),
   ), [filters]);
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
@@ -162,7 +181,7 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
       return;
     }
     setRouteError("");
-    setFilters({ origin, destination, date, timeWindow });
+    setFilters({ origin, destination, date, timeFrom, timeTo });
     setSearched(true);
   }
 
@@ -187,7 +206,7 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
             <button type="button" className="swap-airports" onClick={swapAirports} aria-label="Swap origin and destination"><ArrowDownUp size={15} /></button>
             <AirportAutocomplete label="TO" value={destination} airports={airportCatalog} loading={airportLoading} onChange={setDestination} />
             <label className="search-field date-field"><span>DEPARTURE</span><div className="plain-input"><CalendarDays size={16} /><input type="date" value={date} onChange={(event) => setDate(event.target.value)} aria-label="Departure date" /></div></label>
-            <label className="search-field time-field"><span>TIME WINDOW</span><div className="plain-input"><Clock3 size={16} /><select value={timeWindow} onChange={(event) => setTimeWindow(event.target.value as TimeWindow | "Any time")} aria-label="Time window"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div></label>
+            <label className="search-field time-field"><span>DEPARTURE WINDOW</span><div className="time-range-control"><Clock3 size={15} /><input type="time" value={timeFrom} onChange={(event) => setTimeFrom(event.target.value)} aria-label="Departure window start time" /><span>to</span><input type="time" value={timeTo} onChange={(event) => setTimeTo(event.target.value)} aria-label="Departure window end time" /></div><small className="time-range-hint">Same start and end time means the next day (24 hours).</small></label>
           </div>
           {routeError && <p className="airport-search-error" role="alert">{routeError}</p>}
           <div className="search-options-row">
@@ -202,7 +221,7 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
       <div className="data-source-banner"><div className="data-source-icon"><Info size={16} /></div><div><strong>Indicative planning results</strong><span>Live flight search is not connected. Verify schedules, prices, and availability with the airline before making plans.</span></div><span className="data-source-chip"><i /> PREVIEW</span></div>
 
       <section className="search-results-section">
-        <div className="results-heading"><div><div className="eyebrow">MATCHED FOR YOUR SEARCH</div><h2>{results.length ? `${results.length} ${results.length === 1 ? "pool" : "pools"} to explore` : "No pools match those details yet"}</h2><p>{searched ? `Showing matches for ${filters.origin} → ${filters.destination} · ${readableDate(filters.date)} · ${filters.timeWindow === "Any time" ? "any time" : filters.timeWindow.toLowerCase()}.` : "Explore people traveling on your route and date."}</p></div>{results.length > 0 && <span className="result-count-chip">{results.length} matches</span>}</div>
+        <div className="results-heading"><div><div className="eyebrow">MATCHED FOR YOUR SEARCH</div><h2>{results.length ? `${results.length} ${results.length === 1 ? "pool" : "pools"} to explore` : "No pools match those details yet"}</h2><p>{searched ? `Showing matches for ${filters.origin} → ${filters.destination} · ${readableDate(filters.date)} · ${formatClock(filters.timeFrom)}–${formatClock(filters.timeTo)}${timeTo <= timeFrom ? " next day" : ""}.` : "Explore people traveling on your route and date."}</p></div>{results.length > 0 && <span className="result-count-chip">{results.length} matches</span>}</div>
         {results.length > 0 ? <div className="search-results-grid">{results.map((pool) => <PoolResult pool={pool} airports={airportCatalog} key={pool.id} />)}</div> : <div className="empty-search-state"><div className="empty-search-icon"><Search size={21} /></div><div><strong>No pools for this search</strong><span>Airport suggestions cover the global directory. Existing pools are shown only when a route, date, and time match.</span></div></div>}
       </section>
 

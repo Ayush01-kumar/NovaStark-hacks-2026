@@ -37,7 +37,7 @@ function PoolPreviewCard() {
       <div className="landing-progress-track"><span /></div>
       <div className="landing-progress-foot"><span>4 more to planning target</span><span>Not an airline threshold</span></div>
       <div className="landing-preview-divider" />
-      <div className="landing-preview-details"><span><CalendarDays size={13} /> Dec 16 · Morning</span><span><CircleDollarSign size={13} /> Group quote pending</span></div>
+      <div className="landing-preview-details"><span><CalendarDays size={13} /> Dec 16 · 06:00–11:00 AM</span><span><CircleDollarSign size={13} /> Group quote pending</span></div>
       <div className="landing-preview-note"><ShieldCheck size={14} /><span>Final fare and terms depend on airline confirmation.</span></div>
       <div className="landing-floating-chip"><span><Luggage size={13} /></span><div><strong>Plan together</strong><small>Preferences in one place</small></div><ArrowDownRight size={14} /></div>
     </aside>
@@ -82,7 +82,7 @@ export function LandingPage() {
           <div className="landing-search-arrow"><ArrowRight size={15} /></div>
           <label className="landing-search-field"><span>TO</span><div><MapPin size={15} /><select name="destination" defaultValue="DEL" aria-label="Destination airport"><option value="DEL">DEL · New Delhi</option><option value="BOM">BOM · Mumbai</option><option value="PNQ">PNQ · Pune</option><option value="PAT">PAT · Patna</option><option value="BLR">BLR · Bengaluru</option></select></div></label>
           <label className="landing-search-field"><span>DEPARTURE</span><div><CalendarDays size={15} /><input name="date" type="date" defaultValue="2026-12-16" aria-label="Departure date" /></div></label>
-          <label className="landing-search-field"><span>TIME WINDOW</span><div><Clock3 size={15} /><select name="timeWindow" defaultValue="Morning" aria-label="Preferred time window"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div></label>
+          <label className="landing-search-field"><span>DEPARTURE WINDOW</span><div className="landing-time-range"><Clock3 size={15} /><input name="timeFrom" type="time" defaultValue="00:00" aria-label="Departure window start time" /><span>to</span><input name="timeTo" type="time" defaultValue="00:00" aria-label="Departure window end time" /></div></label>
           <button type="submit" className="landing-search-submit">Find pools <ArrowRight size={15} /></button>
         </form>
         <p className="landing-search-disclosure">Search results show planning estimates. Airline schedules, prices, and group terms require confirmation.</p>

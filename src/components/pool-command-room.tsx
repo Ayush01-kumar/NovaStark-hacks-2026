@@ -28,9 +28,9 @@ const milestones = [
 ];
 
 const initialFlights = [
-  { id: "early", airline: "Airline option A", time: "08:30", route: "BOM → DEL", duration: "Morning window", votes: 7 },
-  { id: "mid", airline: "Airline option B", time: "09:45", route: "BOM → DEL", duration: "Morning window", votes: 4 },
-  { id: "late", airline: "Airline option C", time: "10:50", route: "BOM → DEL", duration: "Morning window", votes: 3 },
+  { id: "early", airline: "Airline option A", time: "08:30", route: "BOM → DEL", duration: "06:00–11:00 AM", votes: 7 },
+  { id: "mid", airline: "Airline option B", time: "09:45", route: "BOM → DEL", duration: "06:00–11:00 AM", votes: 4 },
+  { id: "late", airline: "Airline option C", time: "10:50", route: "BOM → DEL", duration: "06:00–11:00 AM", votes: 3 },
 ];
 
 const roster = [
@@ -130,7 +130,7 @@ function PoolSnapshot({ joined }: { joined: number }) {
     <section className="pass-card command-snapshot">
       <div className="pass-card-top"><div className="pass-label"><Plane size={15} /> TRIP OVERVIEW</div></div>
       <div className="pass-route"><div><span>FROM</span><strong>BOM</strong><small>Mumbai</small></div><div className="flight-path"><span className="path-line" /><Plane size={17} /><span className="path-line" /><small>Group route</small></div><div className="pass-destination"><span>TO</span><strong>DEL</strong><small>New Delhi</small></div></div>
-      <div className="pass-date"><div><span>TRAVEL DATE</span><strong>18 Dec 2026</strong></div><div><span>TIME WINDOW</span><strong>Morning</strong></div></div>
+      <div className="pass-date"><div><span>TRAVEL DATE</span><strong>18 Dec 2026</strong></div><div><span>TIME WINDOW</span><strong>06:00–11:00 AM</strong></div></div>
       <div className="snapshot-progress"><div><span>Pool activity</span><strong>{joined} / 20</strong></div><div className="upcoming-progress"><span style={{ width: `${progress}%` }} /></div><small>Coordination target · not an airline threshold</small></div>
       <div className="pass-divider"><i /><span /><i /></div>
       <div className="pass-status"><div className="pass-status-icon"><Clock3 size={16} /></div><div><strong>Group quote not confirmed</strong><span>No ticket or PNR has been issued</span></div></div>
