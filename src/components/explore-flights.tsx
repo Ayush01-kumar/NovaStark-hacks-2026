@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowDownUp, ArrowRight, CalendarDays, Check, Clock3, Info, Luggage, MapPin, Plane, Search, Users } from "lucide-react";
-import Link from "next/link";
+import { ArrowDownUp, ArrowRight, CalendarDays, Check, Clock3, Info, Luggage, MapPin, Plane, Plus, Search, Sparkles, Users } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { POOLS_UPDATED_EVENT, saveCreatedPool, readCreatedPools, type CreatedPool } from "@/lib/pool-storage";
 
-type FareSource = "sample" | "live";
+type FareSource = "sample" | "live" | "created";
 
 type Pool = {
   id: string;
@@ -18,16 +19,17 @@ type Pool = {
   source: FareSource;
   quoteStatus: string;
   mood: "green" | "blue" | "gold";
+  baggageKg: number;
 };
 
 const samplePools: Pool[] = [
-  { id: "pat-del-morning", origin: "PAT", destination: "DEL", date: "2026-12-16", timeRange: "06:00–11:00", joined: 8, goal: 12, sampleFare: 7850, source: "sample", quoteStatus: "Group quote pending", mood: "blue" },
-  { id: "bom-del-morning", origin: "BOM", destination: "DEL", date: "2026-12-18", timeRange: "06:00–11:00", joined: 14, goal: 20, sampleFare: 7850, source: "sample", quoteStatus: "Group quote pending", mood: "green" },
-  { id: "bom-del-evening", origin: "BOM", destination: "DEL", date: "2026-12-18", timeRange: "17:00–23:00", joined: 6, goal: 10, sampleFare: 8420, source: "sample", quoteStatus: "Request quote when ready", mood: "blue" },
-  { id: "pnq-del-afternoon", origin: "PNQ", destination: "DEL", date: "2026-12-19", timeRange: "11:00–17:00", joined: 8, goal: 10, sampleFare: 6980, source: "sample", quoteStatus: "Group quote pending", mood: "blue" },
-  { id: "pat-del-morning", origin: "PAT", destination: "DEL", date: "2026-12-20", timeRange: "06:00–11:00", joined: 5, goal: 10, sampleFare: 7340, source: "sample", quoteStatus: "Pool forming", mood: "gold" },
-  { id: "blr-bom-evening", origin: "BLR", destination: "BOM", date: "2026-12-18", timeRange: "17:00–23:00", joined: 4, goal: 9, sampleFare: 6120, source: "sample", quoteStatus: "Pool forming", mood: "green" },
-  { id: "pnq-del-morning", origin: "PNQ", destination: "DEL", date: "2026-12-19", timeRange: "06:00–11:00", joined: 11, goal: 20, sampleFare: 7190, source: "sample", quoteStatus: "Group quote requested", mood: "green" },
+  { id: "pat-del-dec16", origin: "PAT", destination: "DEL", date: "2026-12-16", timeRange: "06:00–11:00", joined: 8, goal: 12, sampleFare: 7850, source: "sample", quoteStatus: "Group quote pending", mood: "blue", baggageKg: 42 },
+  { id: "bom-del-morning", origin: "BOM", destination: "DEL", date: "2026-12-18", timeRange: "06:00–11:00", joined: 14, goal: 20, sampleFare: 7850, source: "sample", quoteStatus: "Group quote pending", mood: "green", baggageKg: 42 },
+  { id: "bom-del-evening", origin: "BOM", destination: "DEL", date: "2026-12-18", timeRange: "17:00–23:00", joined: 6, goal: 10, sampleFare: 8420, source: "sample", quoteStatus: "Request quote when ready", mood: "blue", baggageKg: 18 },
+  { id: "pnq-del-afternoon", origin: "PNQ", destination: "DEL", date: "2026-12-19", timeRange: "11:00–17:00", joined: 8, goal: 10, sampleFare: 6980, source: "sample", quoteStatus: "Group quote pending", mood: "blue", baggageKg: 24 },
+  { id: "pat-del-dec20", origin: "PAT", destination: "DEL", date: "2026-12-20", timeRange: "06:00–11:00", joined: 5, goal: 10, sampleFare: 7340, source: "sample", quoteStatus: "Pool forming", mood: "gold", baggageKg: 12 },
+  { id: "blr-bom-evening", origin: "BLR", destination: "BOM", date: "2026-12-18", timeRange: "17:00–23:00", joined: 4, goal: 9, sampleFare: 6120, source: "sample", quoteStatus: "Pool forming", mood: "green", baggageKg: 10 },
+  { id: "pnq-del-dec19", origin: "PNQ", destination: "DEL", date: "2026-12-19", timeRange: "06:00–11:00", joined: 11, goal: 20, sampleFare: 7190, source: "sample", quoteStatus: "Group quote requested", mood: "green", baggageKg: 33 },
 ];
 
 type Airport = { code: string; city: string; region: string; country: string; name: string; size: string };
@@ -111,10 +113,10 @@ function AirportAutocomplete({ label, value, airports, loading, onChange }: { la
 }
 
 function SourceLabel({ source }: { source: FareSource }) {
-  return <span className={`source-label ${source}`}><i />{source === "live" ? "Live fare" : "Planning estimate"}</span>;
+  return <span className={`source-label ${source}`}><i />{source === "live" ? "Live fare" : source === "created" ? "Your pool" : "Sample planning pool"}</span>;
 }
 
-function PoolResult({ pool, airports }: { pool: Pool; airports: Airport[] }) {
+function PoolResult({ pool, airports, onJoin, nearby = false }: { pool: Pool; airports: Airport[]; onJoin: (pool: Pool) => void; nearby?: boolean }) {
   const remaining = Math.max(pool.goal - pool.joined, 0);
   const progress = Math.min((pool.joined / pool.goal) * 100, 100);
 
@@ -128,10 +130,10 @@ function PoolResult({ pool, airports }: { pool: Pool; airports: Airport[] }) {
       <div className="search-pool-meta"><span><CalendarDays size={14} />{readableDate(pool.date)}</span><i /><span><Clock3 size={14} />{formatClockRange(pool.timeRange)}</span></div>
       <div className="search-pool-progress"><div className="search-progress-track"><span style={{ width: `${progress}%` }} /></div><div><span>{remaining ? `${remaining} more to this pool’s goal` : "Pool goal reached"}</span><span>Coordination target</span></div></div>
       <div className="search-pool-bottom">
-        <div className="pool-quote-status"><span className={`quote-status-dot ${pool.mood}`} /><div><strong>{pool.quoteStatus}</strong><small>Airline terms and price require confirmation</small></div></div>
-        <div className="sample-fare-block"><SourceLabel source={pool.source} /><strong>{money(pool.sampleFare)}</strong><small>per traveler · one way</small></div>
+        <div className="pool-quote-status"><span className={`quote-status-dot ${pool.mood}`} /><div><strong>{pool.quoteStatus}</strong><small>{pool.baggageKg} kg planned in pool · airline terms need confirmation</small></div></div>
+        <div className="sample-fare-block"><SourceLabel source={pool.source} />{pool.sampleFare > 0 ? <><strong>{money(pool.sampleFare)}</strong><small>planning estimate · per traveler</small></> : <><strong>Quote pending</strong><small>no airline price confirmed</small></>}</div>
       </div>
-      <Link className="pool-view-link" href="/dashboard"><span>View pool overview</span><ArrowRight size={15} /></Link>
+      <button className="pool-view-link" type="button" onClick={() => onJoin(pool)}><span>{nearby ? "Join nearby pool" : "Inspect & join pool"}</span><ArrowRight size={15} /></button>
     </article>
   );
 }
@@ -139,7 +141,9 @@ function PoolResult({ pool, airports }: { pool: Pool; airports: Airport[] }) {
 type InitialSearch = { origin: string; destination: string; date: string; timeFrom: string; timeTo: string };
 
 export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearch }) {
+  const router = useRouter();
   const [airportCatalog, setAirportCatalog] = useState<Airport[]>([]);
+  const [createdPools, setCreatedPools] = useState<CreatedPool[]>([]);
   const [airportLoading, setAirportLoading] = useState(true);
   const [origin, setOrigin] = useState(initialSearch?.origin ?? "BOM");
   const [destination, setDestination] = useState(initialSearch?.destination ?? "DEL");
@@ -148,6 +152,7 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
   const [timeTo, setTimeTo] = useState(initialSearch?.timeTo ?? "00:00");
   const [partySize, setPartySize] = useState("1");
   const [baggage, setBaggage] = useState("15");
+  const [poolGoal, setPoolGoal] = useState(10);
   const [routeError, setRouteError] = useState("");
   const [filters, setFilters] = useState({ origin: initialSearch?.origin ?? "BOM", destination: initialSearch?.destination ?? "DEL", date: initialSearch?.date ?? "2026-12-18", timeFrom: initialSearch?.timeFrom ?? "00:00", timeTo: initialSearch?.timeTo ?? "00:00" });
   const [searched, setSearched] = useState(Boolean(initialSearch));
@@ -163,12 +168,73 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
       .finally(() => setAirportLoading(false));
   }, []);
 
-  const results = useMemo(() => samplePools.filter((pool) =>
+  useEffect(() => {
+    const refresh = () => setCreatedPools(readCreatedPools());
+    refresh();
+    window.addEventListener("storage", refresh);
+    window.addEventListener(POOLS_UPDATED_EVENT, refresh);
+    return () => {
+      window.removeEventListener("storage", refresh);
+      window.removeEventListener(POOLS_UPDATED_EVENT, refresh);
+    };
+  }, []);
+
+  const allPools = useMemo<Pool[]>(() => [
+    ...samplePools.filter((pool) => !createdPools.some((created) => created.id === pool.id)),
+    ...createdPools.map((pool) => ({
+      id: pool.id, origin: pool.origin, destination: pool.destination, date: pool.date,
+      timeRange: `${pool.timeFrom}–${pool.timeTo}`, joined: pool.joined, goal: pool.goal,
+      sampleFare: 0, source: "created" as const, quoteStatus: "Pool open for coordination",
+      mood: "green" as const, baggageKg: pool.baggageKg,
+    })),
+  ], [createdPools]);
+
+  const results = useMemo(() => allPools.filter((pool) =>
     pool.origin === filters.origin &&
     pool.destination === filters.destination &&
     pool.date === filters.date &&
     timeRangesOverlap(filters.timeFrom, filters.timeTo, pool.timeRange),
-  ), [filters]);
+  ), [allPools, filters]);
+
+  const nearbyPools = useMemo(() => allPools.filter((pool) => {
+    if (pool.origin !== filters.origin || pool.destination !== filters.destination || results.some((result) => result.id === pool.id)) return false;
+    const dayDistance = Math.abs(Date.parse(`${pool.date}T00:00:00Z`) - Date.parse(`${filters.date}T00:00:00Z`)) / 86400000;
+    return dayDistance <= 1;
+  }).sort((a, b) => Math.abs(Date.parse(`${a.date}T00:00:00Z`) - Date.parse(`${filters.date}T00:00:00Z`)) - Math.abs(Date.parse(`${b.date}T00:00:00Z`) - Date.parse(`${filters.date}T00:00:00Z`))), [allPools, filters, results]);
+  const cityFor = (code: string) => airportCatalog.find((airport) => airport.code === code)?.city ?? code;
+
+  function openPool(pool: Pool, party = Number(partySize)) {
+    const existing = createdPools.find((entry) => entry.id === pool.id);
+    const [start, end] = pool.timeRange.split("–").map((value) => value.trim());
+    const created: CreatedPool = {
+      id: pool.id,
+      origin: pool.origin,
+      destination: pool.destination,
+      date: pool.date,
+      timeFrom: existing?.timeFrom ?? start,
+      timeTo: existing?.timeTo ?? end,
+      joined: existing ? existing.joined : Math.min(pool.joined + Math.max(party, 1), pool.goal),
+      goal: pool.goal,
+      baggageKg: existing?.baggageKg ?? pool.baggageKg + Math.max(Number(baggage) || 0, 0),
+      captain: existing?.captain ?? "You",
+      createdAt: existing?.createdAt ?? new Date().toISOString(),
+    };
+    saveCreatedPool(created);
+    router.push(`/dashboard?poolId=${encodeURIComponent(created.id)}`);
+  }
+
+  function launchPool() {
+    const id = `pool-${crypto.randomUUID()}`;
+    const pool: CreatedPool = {
+      id, origin: filters.origin, destination: filters.destination, date: filters.date,
+      timeFrom: filters.timeFrom, timeTo: filters.timeTo,
+      joined: Math.min(Math.max(Number(partySize), 1), poolGoal), goal: poolGoal,
+      baggageKg: Math.max(Number(baggage) || 0, 0), captain: "Ayush Rajput",
+      createdAt: new Date().toISOString(),
+    };
+    saveCreatedPool(pool);
+    router.push(`/dashboard?poolId=${encodeURIComponent(pool.id)}`);
+  }
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -221,8 +287,12 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
       <div className="data-source-banner"><div className="data-source-icon"><Info size={16} /></div><div><strong>Indicative planning results</strong><span>Live flight search is not connected. Verify schedules, prices, and availability with the airline before making plans.</span></div><span className="data-source-chip"><i /> PREVIEW</span></div>
 
       <section className="search-results-section">
-        <div className="results-heading"><div><div className="eyebrow">MATCHED FOR YOUR SEARCH</div><h2>{results.length ? `${results.length} ${results.length === 1 ? "pool" : "pools"} to explore` : "No pools match those details yet"}</h2><p>{searched ? `Showing matches for ${filters.origin} → ${filters.destination} · ${readableDate(filters.date)} · ${formatClock(filters.timeFrom)}–${formatClock(filters.timeTo)}${timeTo <= timeFrom ? " next day" : ""}.` : "Explore people traveling on your route and date."}</p></div>{results.length > 0 && <span className="result-count-chip">{results.length} matches</span>}</div>
-        {results.length > 0 ? <div className="search-results-grid">{results.map((pool) => <PoolResult pool={pool} airports={airportCatalog} key={pool.id} />)}</div> : <div className="empty-search-state"><div className="empty-search-icon"><Search size={21} /></div><div><strong>No pools for this search</strong><span>Airport suggestions cover the global directory. Existing pools are shown only when a route, date, and time match.</span></div></div>}
+        <div className="results-heading"><div><div className="eyebrow">MATCHED FOR YOUR SEARCH</div><h2>{results.length ? `${results.length} ${results.length === 1 ? "pool" : "pools"} to explore` : "No exact pools for this search"}</h2><p>{searched ? `Showing matches for ${filters.origin} → ${filters.destination} · ${readableDate(filters.date)} · ${formatClock(filters.timeFrom)}–${formatClock(filters.timeTo)}${filters.timeTo <= filters.timeFrom ? " next day" : ""}.` : "Explore people traveling on your route and date."}</p></div>{results.length > 0 && <span className="result-count-chip">{results.length} matches</span>}</div>
+        {results.length > 0 && <div className="search-results-grid">{results.map((pool) => <PoolResult pool={pool} airports={airportCatalog} key={pool.id} onJoin={openPool} />)}</div>}
+
+        {results.length === 0 && nearbyPools.length > 0 && <div className="nearby-pools-section"><div className="nearby-pools-heading"><div><span className="nearby-eyebrow">FLEXIBLE MATCHES</span><h3>Nearby windows on {filters.origin} → {filters.destination}</h3><p>Same route, with a date within one day of your search.</p></div><span className="nearby-count">{nearbyPools.length} nearby</span></div><div className="search-results-grid">{nearbyPools.map((pool) => <PoolResult pool={pool} airports={airportCatalog} key={pool.id} onJoin={openPool} nearby />)}</div></div>}
+
+        {results.length === 0 && <section className="create-pool-card"><div className="create-pool-copy"><span className="create-pool-eyebrow"><Users size={13} /> START A TRAVEL COHORT</span><h3>Be the first to start {filters.origin} → {filters.destination} on {readableDate(filters.date)}</h3><p>No exact pool is open yet. Create a local planning pool so other travelers using this app can find and join it on this browser.</p><div className="create-pool-route"><span>{filters.origin} · {cityFor(filters.origin)}</span><ArrowRight size={13} /><span>{filters.destination} · {cityFor(filters.destination)}</span><i /> <span>{readableDate(filters.date)}</span><i /> <span>{formatClock(filters.timeFrom)}–{formatClock(filters.timeTo)}{filters.timeTo <= filters.timeFrom ? " next day" : ""}</span><i /> <span>{partySize} starting {Number(partySize) === 1 ? "traveler" : "travelers"} · {baggage || 0} kg planned</span></div><div className="captain-note"><Sparkles size={14} /><span><strong>Cohort captain</strong> — you’ll manage this pool’s invite and travel poll. Airline quotes, fares, perks, and seat requests still need provider confirmation.</span></div></div><div className="create-pool-action"><span className="create-pool-label">COORDINATION TARGET</span><div className="pool-tier-options"><button type="button" className={poolGoal === 10 ? "selected" : ""} onClick={() => setPoolGoal(10)}><strong>10</strong><span>travelers</span></button><button type="button" className={poolGoal === 20 ? "selected" : ""} onClick={() => setPoolGoal(20)}><strong>20</strong><span>travelers</span></button></div><small>Targets organize interest only; airlines decide group booking terms.</small><button type="button" className="primary-button launch-pool-button" onClick={launchPool}><Plus size={16} /> Start this pool <ArrowRight size={15} /></button><span className="pool-local-note">Saved in this browser · no payment or booking</span></div></section>}
       </section>
 
       <section className="fare-clarity-card"><div className="fare-clarity-icon"><Check size={15} /></div><div><strong>Clear fares, no surprises.</strong><span>These are planning estimates, not bookable fares. Group pricing and airline perks are shown as confirmed only after the airline or partner verifies them.</span></div><div className="fare-clarity-aside"><strong>{partySize}</strong><span>{Number(partySize) === 1 ? "traveler" : "travelers"} in your party</span><i /><strong>{baggage || "0"} kg</strong><span>planned baggage</span></div></section>

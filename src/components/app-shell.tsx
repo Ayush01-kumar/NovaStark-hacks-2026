@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
+import { PoolNavCount } from "@/components/pool-nav-count";
 
 type AppShellProps = {
   active: "explore" | "pools" | "wallet" | "desk" | "perks";
@@ -33,7 +34,7 @@ function BrandMark() {
 function Sidebar({ active }: { active: AppShellProps["active"] }) {
   const items = [
     { label: "Explore flights", icon: Compass, href: "/explore", key: "explore" },
-    { label: "My pools", icon: Users, href: "/dashboard", key: "pools", count: "2" },
+    { label: "My pools", icon: Users, href: "/dashboard", key: "pools" },
     { label: "Group desk", icon: Building2, href: "/group-desk", key: "desk" },
     { label: "Split & pay", icon: ArrowUpDown, href: "/wallet", key: "wallet" },
     { label: "Perks & offers", icon: Gift, href: "/perks", key: "perks" },
@@ -49,11 +50,11 @@ function Sidebar({ active }: { active: AppShellProps["active"] }) {
       </div>
       <div className="nav-label">WORKSPACE</div>
       <nav className="side-nav" aria-label="Main navigation">
-        {items.map(({ label, icon: Icon, href, key, count }) => {
+        {items.map(({ label, icon: Icon, href, key }) => {
           const selected = key === active;
           return (
             <Link className={`nav-item${selected ? " active" : ""}`} href={href} key={label} aria-current={selected ? "page" : undefined}>
-              <Icon size={17} strokeWidth={1.8} /><span>{label}</span>{count && <span className="nav-count">{count}</span>}
+              <Icon size={17} strokeWidth={1.8} /><span>{label}</span>{key === "pools" && <PoolNavCount />}
             </Link>
           );
         })}
