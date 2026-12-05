@@ -14,10 +14,10 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
-import { PoolNavCount } from "@/components/pool-nav-count";
+import { AccountMenu } from "@/components/account-menu";
 
 type AppShellProps = {
-  active: "explore" | "pools" | "wallet" | "desk" | "perks";
+  active: "explore" | "pools" | "wallet" | "desk" | "perks" | "account";
   breadcrumb: string;
   children: React.ReactNode;
 };
@@ -54,7 +54,7 @@ function Sidebar({ active }: { active: AppShellProps["active"] }) {
           const selected = key === active;
           return (
             <Link className={`nav-item${selected ? " active" : ""}`} href={href} key={label} aria-current={selected ? "page" : undefined}>
-              <Icon size={17} strokeWidth={1.8} /><span>{label}</span>{key === "pools" && <PoolNavCount />}
+              <Icon size={17} strokeWidth={1.8} /><span>{label}</span>
             </Link>
           );
         })}
@@ -69,7 +69,7 @@ function Sidebar({ active }: { active: AppShellProps["active"] }) {
       </div>
       <div className="sidebar-spacer" />
       <div className="help-card"><div className="help-icon"><CircleHelp size={16} /></div><div><strong>Need a hand?</strong><span>Visit our help center</span></div><ArrowUpRight size={14} className="muted-icon" /></div>
-      <div className="profile-row"><div className="profile-avatar">AR</div><div className="profile-copy"><strong>Ayush Rajput</strong><span>Traveler</span></div><button className="icon-button small" aria-label="Profile options"><ChevronDown size={15} /></button></div>
+      <AccountMenu variant="sidebar" />
     </aside>
   );
 }
@@ -80,8 +80,8 @@ export function AppShell({ active, breadcrumb, children }: AppShellProps) {
       <Sidebar active={active} />
       <main className="main-column">
         <header className="topbar">
-          <div className="breadcrumb"><span>{active === "explore" ? "Explore flights" : active === "wallet" ? "Split & pay" : active === "desk" ? "Group desk" : active === "perks" ? "Perks & offers" : "My pools"}</span><span className="breadcrumb-slash">/</span><strong>{breadcrumb}</strong></div>
-          <div className="topbar-actions"><div className="demo-pill"><span /> PREVIEW</div><button className="icon-button" aria-label="Notifications"><Bell size={17} /><i /></button><div className="top-avatar">AR</div></div>
+          <div className="breadcrumb"><span>{active === "explore" ? "Explore flights" : active === "wallet" ? "Split & pay" : active === "desk" ? "Group desk" : active === "perks" ? "Perks & offers" : active === "account" ? "Account" : "My pools"}</span><span className="breadcrumb-slash">/</span><strong>{breadcrumb}</strong></div>
+          <div className="topbar-actions"><div className="demo-pill"><span /> PREVIEW</div><button className="icon-button" aria-label="Notifications"><Bell size={17} /><i /></button><AccountMenu /></div>
         </header>
         <div className="dashboard-content">{children}<footer className="dashboard-footer"><span>FarePool · Preview environment</span><span><Compass size={13} /> Live provider connections are required for booking</span><span>© 2026 FarePool</span></footer></div>
         <SiteFooter />
