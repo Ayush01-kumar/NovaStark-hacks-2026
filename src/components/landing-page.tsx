@@ -16,6 +16,7 @@ import {
   WalletCards,
 } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
+import { AccountMenu } from "@/components/account-menu";
 
 function PublicBrand() {
   return (
@@ -60,7 +61,7 @@ export function LandingPage() {
           <a href="#benefits">Group planning</a>
           <Link href="/explore">Explore pools</Link>
         </nav>
-        <div className="public-auth-actions"><Link className="public-login-button" href="/auth?mode=login">Log in</Link><Link className="public-signup-button" href="/auth?mode=signup">Sign up <ArrowRight size={15} /></Link></div>
+        <div className="public-auth-actions"><AccountMenu variant="public" /></div>
       </header>
 
       <section className="landing-hero">

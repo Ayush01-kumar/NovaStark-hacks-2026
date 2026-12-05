@@ -1,6 +1,6 @@
 # FarePool
 
-FarePool is a responsive group travel coordination prototype for NovaStark Hacks 2026. The public landing page introduces the product, the account page previews sign-up and log-in, and the app helps groups explore routes, coordinate preferences, and prepare a quote request.
+FarePool is a responsive group travel coordination prototype for NovaStark Hacks 2026. It supports Supabase email/password sign-up and log-in once project settings are configured; signed-in users can save flyer profile details to Supabase Auth metadata.
 
 > **Prototype notice:** This project does not connect to airline inventory, send quote requests, reserve seats, issue tickets or PNRs, arrange cabs, or collect or move money. Flight options, fares, travelers, pool counts, and wallet activity are sample data. The wallet and quote request screens only change local demo state in the browser.
 
@@ -25,7 +25,7 @@ Start at the public landing page (`/`). The quickest presentation path takes abo
 4. **Group desk** (`/group-desk`): prepare a request draft. It stays on the page and is not sent to an airline.
 5. **Wallet** (`/wallet`): preview the hold and refund states. No payment is taken, and the trip summary is not a ticket or PNR.
 
-The sign-up and log-in screen is at `/auth`. Its form is a visual flow only: authentication is not connected, and it does not create accounts or store passwords.
+The sign-up and log-in screen is at `/auth`. Without Supabase project settings, the screen explains that account creation is unavailable and does not treat a local profile as a signed-in account.
 
 All displayed counts and request IDs are illustrative. The page state resets when you reload.
 
@@ -42,7 +42,7 @@ Then open [http://localhost:3000](http://localhost:3000). Keep the development s
 
 1. Push this repository to GitHub and import it in Vercel.
 2. Keep the detected **Next.js** framework preset and default build settings. Vercel detects the `package-lock.json` and installs with npm.
-3. Add no environment variables for this prototype; it has no API keys or live service connections.
+3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in Vercel’s project environment settings if you want sign-up and log-in enabled on the deployed site.
 4. Deploy and open the generated URL. Walk through `/`, `/auth`, `/explore`, `/dashboard`, `/group-desk`, and `/wallet` using the app steps above.
 
 The airport autocomplete uses a bundled directory of 4,008 airports with scheduled passenger flights, so airport suggestions do not depend on a live search API. The directory snapshot is from [AirportMiles open data](https://airportmiles.com/data) (CC0, updated November 2026). This directory is for airport selection only; it does not provide live schedules, fares, or seat availability.
@@ -53,7 +53,17 @@ The project uses Next.js App Router, React, TypeScript, Tailwind CSS, and Lucide
 
 - Search results and fares are sample data; there is no live flight API connection.
 - Pool membership, votes, and request statuses are in-browser prototype interactions, not shared across devices.
-- Sign-up and log-in screens do not create accounts until an authentication provider is configured.
+- Sign-up and log-in need Supabase project environment variables and configured email redirect URLs.
 - A prepared group quote is not transmitted to an airline or travel provider.
 - Deposit and refund actions are simulations. No payment provider, escrow, wallet balance, or refund is connected.
 - Airline group sizes, discounts, baggage rules, seats, lounge access, and other benefits require confirmation from the airline or partner for the specific itinerary.
+## Supabase authentication setup
+
+FarePool uses Supabase Auth for email/password registration, login, sessions, and saving flyer profile fields. Copy `.env.example` to `.env.local`, then set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from your Supabase project’s API settings. Restart the Next.js server after changing environment variables.
+
+In Supabase Authentication → URL Configuration, add your local and deployed callback URLs:
+
+- `http://localhost:3000/auth/callback`
+- `https://YOUR_DEPLOYED_DOMAIN/auth/callback`
+
+Email confirmation follows your Supabase Auth settings. With confirmation enabled, a new account must confirm its email before it can sign in. Profile details are stored in the signed-in user's Supabase Auth metadata. Do not store PAN, passport, or other government ID numbers in this profile.

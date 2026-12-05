@@ -8,6 +8,8 @@
     "start": "next start"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/postcss": "latest",
     "framer-motion": "latest",
     "lucide-react": "latest",

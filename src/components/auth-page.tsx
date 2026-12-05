@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import {
   ArrowLeft,
@@ -15,6 +16,7 @@ import {
   Users,
 } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
 type AuthMode = "signup" | "login";
 
@@ -22,18 +24,60 @@ function AuthBrand() {
   return <Link className="public-brand" href="/" aria-label="Back to FarePool home"><span className="brand-mark"><Plane size={16} strokeWidth={2.4} /></span><span className="public-brand-copy"><strong>farepool<span>.</span></strong><small>GROUP TRAVEL</small></span></Link>;
 }
 
-export function AuthPage({ initialMode }: { initialMode: AuthMode }) {
+export function AuthPage({ initialMode, redirectTo = "/dashboard", callbackError = false }: { initialMode: AuthMode; redirectTo?: string; callbackError?: boolean }) {
+  const router = useRouter();
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState(callbackError ? "Email confirmation could not be completed. Please try signing in again." : "");
+  const [noticeType, setNoticeType] = useState<"error" | "success">(callbackError ? "error" : "success");
+  const [submitting, setSubmitting] = useState(false);
   const studentEmail = /\.(edu|ac\.in)$/i.test(email.trim().split("@").at(-1) ?? "");
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice(mode === "signup"
-      ? "Account creation is not connected yet. No account was created and your password was not saved."
-      : "Sign-in is not connected yet. No credentials were checked or saved.");
+    const formData = new FormData(event.currentTarget);
+    const password = String(formData.get("password") ?? "");
+    const client = createClient();
+    if (!client) {
+      setNotice("Supabase is not configured yet. Add the project URL and publishable key to .env.local, then restart the app.");
+      setNoticeType("error");
+      return;
+    }
+    setSubmitting(true);
+    setNotice("");
+    try {
+      if (mode === "signup") {
+        const callback = new URL("/auth/callback", window.location.origin);
+        callback.searchParams.set("next", redirectTo);
+        const { data, error } = await client.auth.signUp({
+          email: email.trim(),
+          password,
+          options: {
+            data: { full_name: String(formData.get("name") ?? "").trim(), phone: String(formData.get("mobile") ?? "").trim() },
+            emailRedirectTo: callback.toString(),
+          },
+        });
+        if (error) throw error;
+        if (data.session) {
+          router.replace(redirectTo);
+          router.refresh();
+        } else {
+          setNotice("Your account was created in Supabase. Check your email and confirm the address before logging in.");
+          setNoticeType("success");
+        }
+      } else {
+        const { error } = await client.auth.signInWithPassword({ email: email.trim(), password });
+        if (error) throw error;
+        router.replace(redirectTo);
+        router.refresh();
+      }
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "We couldn’t complete that request. Please try again.");
+      setNoticeType("error");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -67,11 +111,11 @@ export function AuthPage({ initialMode }: { initialMode: AuthMode }) {
             {mode === "signup" && <label>Mobile number <span className="auth-optional">OPTIONAL</span><input name="mobile" type="tel" autoComplete="tel" placeholder="+91 98765 43210" /></label>}
             <label>Email address<div className="auth-email-wrap"><input name="email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required />{mode === "signup" && studentEmail && <span className="student-email-badge"><BadgeCheck size={12} /> Academic domain</span>}</div></label>
             <label>Password<div className="auth-password-wrap"><input name="password" type={showPassword ? "text" : "password"} autoComplete={mode === "signup" ? "new-password" : "current-password"} placeholder={mode === "signup" ? "At least 8 characters" : "Enter your password"} minLength={mode === "signup" ? 8 : undefined} required /><button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? <EyeOff size={15} /> : <Eye size={15} />}</button></div></label>
-            <button className="auth-submit-button" type="submit">{mode === "signup" ? "Create account" : "Log in"}<ArrowRight size={15} /></button>
-            <p className="auth-connection-note" role="status">{notice || "Account sign-in is not connected yet. This form does not create or verify accounts."}</p>
+            <button className="auth-submit-button" type="submit" disabled={submitting}>{submitting ? "Connecting…" : mode === "signup" ? "Create account" : "Log in"}<ArrowRight size={15} /></button>
+            <p className={`auth-connection-note ${notice ? `notice-${noticeType}` : ""}`} role="status">{notice || (isSupabaseConfigured ? "Your account is handled by Supabase Auth." : "Add your Supabase project settings to enable real sign-up and login.")}</p>
           </form>
           <div className="auth-form-divider"><span /> <small>SECURE ACCOUNT ACCESS</small> <span /></div>
-          <div className="auth-security-note"><ShieldCheck size={15} /><p>Your password is never sent or stored by this page. Authentication must be connected before accounts can be created.</p></div>
+          <div className="auth-security-note"><ShieldCheck size={15} /><p>Your password is sent securely to Supabase Auth over HTTPS and is never stored by FarePool.</p></div>
           <p className="auth-mode-footer">{mode === "signup" ? "Already have an account?" : "New to FarePool?"} <button type="button" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setNotice(""); }}>{mode === "signup" ? "Log in" : "Create an account"}</button></p>
         </div>
         <footer className="auth-legal-footer"><Link href="/">FarePool</Link><span>Group travel coordination</span><span>© 2026</span></footer>
