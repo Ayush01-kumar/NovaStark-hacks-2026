@@ -32,6 +32,7 @@ export function AuthPage({ initialMode, redirectTo = "/dashboard", callbackError
   const [notice, setNotice] = useState(callbackError ? "Email confirmation could not be completed. Please try signing in again." : "");
   const [noticeType, setNoticeType] = useState<"error" | "success">(callbackError ? "error" : "success");
   const [submitting, setSubmitting] = useState(false);
+  const [canResendConfirmation, setCanResendConfirmation] = useState(false);
   const studentEmail = /\.(edu|ac\.in)$/i.test(email.trim().split("@").at(-1) ?? "");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -46,16 +47,16 @@ export function AuthPage({ initialMode, redirectTo = "/dashboard", callbackError
     }
     setSubmitting(true);
     setNotice("");
+    setCanResendConfirmation(false);
     try {
       if (mode === "signup") {
-        const callback = new URL("/auth/callback", window.location.origin);
-        callback.searchParams.set("next", redirectTo);
+        const confirmationReturn = new URL(redirectTo, window.location.origin);
         const { data, error } = await client.auth.signUp({
           email: email.trim(),
           password,
           options: {
             data: { full_name: String(formData.get("name") ?? "").trim(), phone: String(formData.get("mobile") ?? "").trim() },
-            emailRedirectTo: callback.toString(),
+            emailRedirectTo: confirmationReturn.toString(),
           },
         });
         if (error) throw error;
@@ -68,12 +69,43 @@ export function AuthPage({ initialMode, redirectTo = "/dashboard", callbackError
         }
       } else {
         const { error } = await client.auth.signInWithPassword({ email: email.trim(), password });
-        if (error) throw error;
+        if (error) {
+          if (error.message.toLowerCase().includes("invalid login credentials")) {
+            setNotice("We couldn’t sign you in. Check your email and password, and make sure you completed email confirmation.");
+            setNoticeType("error");
+            setCanResendConfirmation(true);
+            return;
+          }
+          throw error;
+        }
         router.replace(redirectTo);
         router.refresh();
       }
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "We couldn’t complete that request. Please try again.");
+      setNoticeType("error");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function resendConfirmation() {
+    const client = createClient();
+    if (!client || !email.trim()) return;
+    setSubmitting(true);
+    setNotice("");
+    try {
+      const { error } = await client.auth.resend({
+        type: "signup",
+        email: email.trim(),
+        options: { emailRedirectTo: new URL(redirectTo, window.location.origin).toString() },
+      });
+      if (error) throw error;
+      setNotice("If this address still needs confirmation, Supabase has sent a fresh email. Open its link in this same browser.");
+      setNoticeType("success");
+      setCanResendConfirmation(false);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "We couldn’t resend the confirmation email.");
       setNoticeType("error");
     } finally {
       setSubmitting(false);
@@ -113,6 +145,7 @@ export function AuthPage({ initialMode, redirectTo = "/dashboard", callbackError
             <label>Password<div className="auth-password-wrap"><input name="password" type={showPassword ? "text" : "password"} autoComplete={mode === "signup" ? "new-password" : "current-password"} placeholder={mode === "signup" ? "At least 8 characters" : "Enter your password"} minLength={mode === "signup" ? 8 : undefined} required /><button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? <EyeOff size={15} /> : <Eye size={15} />}</button></div></label>
             <button className="auth-submit-button" type="submit" disabled={submitting}>{submitting ? "Connecting…" : mode === "signup" ? "Create account" : "Log in"}<ArrowRight size={15} /></button>
             <p className={`auth-connection-note ${notice ? `notice-${noticeType}` : ""}`} role="status">{notice || (isSupabaseConfigured ? "Your account is handled by Supabase Auth." : "Add your Supabase project settings to enable real sign-up and login.")}</p>
+            {canResendConfirmation && <button className="auth-resend-link" type="button" disabled={submitting || !email.trim()} onClick={resendConfirmation}>{submitting ? "Sending…" : "Resend confirmation email"}</button>}
           </form>
           <div className="auth-form-divider"><span /> <small>SECURE ACCOUNT ACCESS</small> <span /></div>
           <div className="auth-security-note"><ShieldCheck size={15} /><p>Your password is sent securely to Supabase Auth over HTTPS and is never stored by FarePool.</p></div>

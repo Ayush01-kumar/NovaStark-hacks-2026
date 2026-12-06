@@ -8,7 +8,7 @@ export default async function AuthenticationPage({ searchParams }: AuthPageProps
   const params = await searchParams;
   const requestedMode = Array.isArray(params.mode) ? params.mode[0] : params.mode;
   const requestedNext = Array.isArray(params.next) ? params.next[0] : params.next;
-  const callbackError = Array.isArray(params.error) ? params.error[0] : params.error;
+  const authError = Array.isArray(params.error) ? params.error[0] : params.error;
   const redirectTo = requestedNext?.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/dashboard";
-  return <AuthPage initialMode={requestedMode === "login" ? "login" : "signup"} redirectTo={redirectTo} callbackError={callbackError === "callback"} />;
+  return <AuthPage initialMode={requestedMode === "login" ? "login" : "signup"} redirectTo={redirectTo} callbackError={authError === "callback" || authError === "confirmation"} />;
 }

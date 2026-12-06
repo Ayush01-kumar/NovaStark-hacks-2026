@@ -64,6 +64,16 @@ FarePool uses Supabase Auth for email/password registration, login, sessions, an
 In Supabase Authentication → URL Configuration, add your local and deployed callback URLs:
 
 - `http://localhost:3000/auth/callback`
+- `http://localhost:3000/auth/confirm`
 - `https://YOUR_DEPLOYED_DOMAIN/auth/callback`
+- `https://YOUR_DEPLOYED_DOMAIN/auth/confirm`
 
-Email confirmation follows your Supabase Auth settings. With confirmation enabled, a new account must confirm its email before it can sign in. Profile details are stored in the signed-in user's Supabase Auth metadata. Do not store PAN, passport, or other government ID numbers in this profile.
+For reliable confirmation from Gmail or another browser, set the **Confirm sign up** email template in Supabase Authentication → Email Templates to use the token-hash confirmation route:
+
+```html
+<h2>Confirm your email address</h2>
+<p>Follow this link to confirm your email and finish creating your account:</p>
+<p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next={{ .RedirectTo }}">Confirm email address</a></p>
+```
+
+The app verifies that token on the server and establishes the signed-in session before redirecting to the dashboard. If a login fails because the email still needs confirmation, the login form offers to resend the confirmation email. Profile details are stored in the signed-in user's Supabase Auth metadata. Do not store PAN, passport, or other government ID numbers in this profile.
