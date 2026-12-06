@@ -25,7 +25,7 @@ Start at the public landing page (`/`). The quickest presentation path takes abo
 4. **Group desk** (`/group-desk`): prepare a request draft. It stays on the page and is not sent to an airline.
 5. **Wallet** (`/wallet`): preview the hold and refund states. No payment is taken, and the trip summary is not a ticket or PNR.
 
-The sign-up and log-in screen is at `/auth`. Without Supabase project settings, the screen explains that account creation is unavailable and does not treat a local profile as a signed-in account.
+The sign-up and log-in screen is at `/auth`. Visitors can browse the landing page, explore routes, and open the preview screens without an account. Sign in only when you want to manage your account profile. Without Supabase project settings, the auth screen explains that account access is unavailable and does not treat a local profile as a signed-in account.
 
 All displayed counts and request IDs are illustrative. The page state resets when you reload.
 
@@ -53,7 +53,7 @@ The project uses Next.js App Router, React, TypeScript, Tailwind CSS, and Lucide
 
 - Search results and fares are sample data; there is no live flight API connection.
 - Pool membership, votes, and request statuses are in-browser prototype interactions, not shared across devices.
-- Sign-up and log-in need Supabase project environment variables and configured email redirect URLs.
+- Sign-up, log-in, and password recovery need Supabase project environment variables and configured email redirect URLs. Public browsing does not require an account.
 - A prepared group quote is not transmitted to an airline or travel provider.
 - Deposit and refund actions are simulations. No payment provider, escrow, wallet balance, or refund is connected.
 - Airline group sizes, discounts, baggage rules, seats, lounge access, and other benefits require confirmation from the airline or partner for the specific itinerary.
@@ -68,7 +68,7 @@ In Supabase Authentication → URL Configuration, add your local and deployed ca
 - `https://YOUR_DEPLOYED_DOMAIN/auth/callback`
 - `https://YOUR_DEPLOYED_DOMAIN/auth/confirm`
 
-For reliable confirmation from Gmail or another browser, set the **Confirm sign up** email template in Supabase Authentication → Email Templates to use the token-hash confirmation route:
+If you turn email confirmation back on, set the **Confirm sign up** email template in Supabase Authentication → Email Templates to use the token-hash confirmation route:
 
 ```html
 <h2>Confirm your email address</h2>
@@ -76,4 +76,4 @@ For reliable confirmation from Gmail or another browser, set the **Confirm sign 
 <p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next={{ .RedirectTo }}">Confirm email address</a></p>
 ```
 
-The app verifies that token on the server and establishes the signed-in session before redirecting to the dashboard. If a login fails because the email still needs confirmation, the login form offers to resend the confirmation email. Profile details are stored in the signed-in user's Supabase Auth metadata. Do not store PAN, passport, or other government ID numbers in this profile.
+The app verifies that token on the server and establishes the signed-in session before redirecting to the dashboard. With **Confirm email** turned off, new sign-ups are signed in immediately. The login form includes a **Forgot password?** flow; Supabase's **Reset password** email should keep its standard confirmation URL and redirect back to `/auth/callback`. Profile details are stored in the signed-in user's Supabase Auth metadata. Do not store PAN, passport, or other government ID numbers in this profile.

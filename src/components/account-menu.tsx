@@ -58,7 +58,7 @@ export function AccountMenu({ variant = "topbar" }: { variant?: Variant }) {
   }
 
   if (!user) {
-    if (variant === "sidebar") return <div className="sidebar-auth-prompt"><strong>{loaded ? "Your account" : "Checking account…"}</strong><span>{isSupabaseConfigured ? "Sign in to manage your profile" : "Account sign-in needs setup"}</span><div><Link href="/auth?mode=login">Log in</Link><Link href="/auth?mode=signup">Sign up</Link></div></div>;
+    if (variant === "sidebar") return <div className="sidebar-auth-prompt"><strong>{loaded ? "Browsing as guest" : "Checking account…"}</strong><span>Explore freely; sign in only to manage your account.</span><div><Link href="/auth?mode=login">Log in</Link><Link href="/auth?mode=signup">Sign up</Link></div></div>;
     if (variant === "public" || variant === "topbar") return <div className={`header-auth-links ${variant}`}><Link className="public-login-button" href="/auth?mode=login">Log in</Link><Link className="public-signup-button" href="/auth?mode=signup">Sign up <span aria-hidden="true">→</span></Link></div>;
   }
 

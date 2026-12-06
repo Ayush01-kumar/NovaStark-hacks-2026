@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
     ? `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`
     : "/dashboard";
 
-  if (!tokenHash || requestedType !== "email" || !url || !key) {
+  if (!tokenHash || (requestedType !== "email" && requestedType !== "recovery") || !url || !key) {
     return NextResponse.redirect(new URL("/auth?mode=login&error=confirmation", request.url));
   }
 

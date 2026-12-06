@@ -70,6 +70,7 @@ export function LandingPage() {
           <h1>Travel solo.<br /><span>Plan as a group.</span></h1>
           <p className="landing-subtitle">Find travelers heading your way, coordinate the details, and request a group quote—with airline terms clear before you commit.</p>
           <div className="landing-hero-actions"><Link className="landing-primary-button" href="/explore">Explore available pools <ArrowRight size={16} /></Link><a className="landing-secondary-link" href="#how-it-works">See how it works <ChevronRight size={15} /></a></div>
+          <p className="landing-guest-note">Browse routes and pools without signing in. An account is only needed for your saved profile.</p>
           <div className="landing-promise-row"><span><Check size={13} /> Coordinate around your itinerary</span><span><Check size={13} /> Review terms before booking</span></div>
         </div>
         <PoolPreviewCard />
