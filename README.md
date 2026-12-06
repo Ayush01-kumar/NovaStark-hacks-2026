@@ -54,6 +54,7 @@ The project uses Next.js App Router, React, TypeScript, Tailwind CSS, and Lucide
 - Search results and fares are sample data; there is no live flight API connection.
 - Pool membership, votes, and request statuses are in-browser prototype interactions, not shared across devices.
 - Sign-up, log-in, and password recovery need Supabase project environment variables and configured email redirect URLs. Public browsing does not require an account.
+- The help panel can use Gemini for open-ended answers when `GEMINI_API_KEY` is configured. Without it, it uses a built-in FarePool guide. Do not send passwords, payment details, or identity numbers in chat.
 - A prepared group quote is not transmitted to an airline or travel provider.
 - Deposit and refund actions are simulations. No payment provider, escrow, wallet balance, or refund is connected.
 - Airline group sizes, discounts, baggage rules, seats, lounge access, and other benefits require confirmation from the airline or partner for the specific itinerary.
@@ -77,3 +78,7 @@ If you turn email confirmation back on, set the **Confirm sign up** email templa
 ```
 
 The app verifies that token on the server and establishes the signed-in session before redirecting to the dashboard. With **Confirm email** turned off, new sign-ups are signed in immediately. The login form includes a **Forgot password?** flow; Supabase's **Reset password** email should keep its standard confirmation URL and redirect back to `/auth/callback`. Profile details are stored in the signed-in user's Supabase Auth metadata. Do not store PAN, passport, or other government ID numbers in this profile.
+
+## FarePool help assistant
+
+The sidebar help chat works without additional setup using a built-in guide. For open-ended Gemini answers, add a server-only `GEMINI_API_KEY` from Google AI Studio to `.env.local` (optionally set `GEMINI_MODEL`, default `gemini-3.8-flash`) and restart Next.js. The browser never receives the API key. When Gemini is enabled, chat messages are sent to Google's Gemini API; the assistant is instructed not to claim that FarePool makes bookings or handles payments.
