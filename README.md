@@ -178,11 +178,6 @@ Create a `.env.local` file in the root directory using `.env.example` as a refer
 
 Add the Supabase configuration values required by the application.
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-```
-
 **5. Start the development server**
 
 ```bash
