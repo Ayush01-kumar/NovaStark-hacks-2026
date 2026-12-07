@@ -361,7 +361,7 @@ h1 span { color: var(--gold); font-size: 17px; vertical-align: 4px; }
 .search-card-heading h2, .results-heading h2 { margin: 5px 0 0; color: #f1f5fa; font-size: 15px; font-weight: 650; letter-spacing: -.35px; }
 .search-example-note { display: flex; align-items: center; gap: 6px; color: #8291a6; font-size: 8px; }
 .search-example-note svg { color: #72aef0; }
-.search-fields-row { display: grid; grid-template-columns: minmax(130px, 1fr) 28px minmax(130px, 1fr) minmax(140px, 1fr) minmax(135px, .9fr); align-items: end; gap: 9px; }
+.search-fields-row { display: grid; grid-template-columns: minmax(130px, 1fr) 28px minmax(130px, 1fr) minmax(140px, 1fr) minmax(135px, .9fr); align-items: start; gap: 9px; }
 .search-field { display: grid; gap: 7px; min-width: 0; }
 .search-field > span, .search-field > label { color: #738198; font-family: var(--mono); font-size: 8px; font-weight: 550; letter-spacing: .8px; }
 .airport-input, .plain-input { display: flex; align-items: center; gap: 8px; height: 41px; min-width: 0; padding: 0 10px; border: 1px solid rgba(255,255,255,.085); border-radius: 10px; color: #7daee5; background: rgba(4,8,15,.43); transition: .18s ease; }
@@ -392,7 +392,7 @@ h1 span { color: var(--gold); font-size: 17px; vertical-align: 4px; }
 .compact-field { display: flex; align-items: center; gap: 7px; color: #7d8ba0; font-size: 8px; }
 .compact-field svg { color: #7897b9; }
 .compact-field select, .compact-field input { max-width: 91px; padding: 4px 0; border: 0; outline: 0; color: #d4dfed; background: transparent; font: inherit; font-size: 8px; }
-.compact-field input { width: 36px; max-width: 36px; color: #d4dfed; font-family: var(--mono); }
+.compact-field input { width: 36px; max-width: 36px; color: #d4dfed; font-family: var(--mono); }.party-size-field input { width: 38px; max-width: 38px; padding: 4px 3px; border: 1px solid rgba(255,255,255,.08); border-radius: 6px; background: rgba(255,255,255,.035); }.party-size-field small { margin-left: 0; white-space: nowrap; }
 .compact-field input::-webkit-inner-spin-button, .compact-field input::-webkit-outer-spin-button { margin: 0; appearance: none; }
 .compact-field small { margin-left: -5px; color: #76849a; font-size: 8px; }
 .option-divider { width: 1px; height: 20px; background: var(--line-strong); }
@@ -520,7 +520,7 @@ h1 span { color: var(--gold); font-size: 17px; vertical-align: 4px; }
   .search-options-row { align-items: flex-start; gap: 8px; margin-top: 13px; padding-top: 11px; }
   .compact-field { flex-wrap: wrap; gap: 5px; font-size: 7px; }
   .compact-field:first-child { max-width: 132px; }
-  .compact-field select { max-width: 77px; }
+  .compact-field select { max-width: 77px; }.party-size-field { max-width: none !important; }.party-size-field small { font-size: 6px; }
   .option-divider { display: none; }
   .search-submit { width: 100%; margin: 4px 0 0; }
   .data-source-banner { align-items: flex-start; padding: 10px; }

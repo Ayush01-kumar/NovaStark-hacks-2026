@@ -213,7 +213,7 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
       date: pool.date,
       timeFrom: existing?.timeFrom ?? start,
       timeTo: existing?.timeTo ?? end,
-      joined: existing ? existing.joined : Math.min(pool.joined + Math.max(party, 1), pool.goal),
+      joined: existing ? existing.joined : pool.joined + Math.max(party, 1),
       goal: pool.goal,
       baggageKg: existing?.baggageKg ?? pool.baggageKg + Math.max(Number(baggage) || 0, 0),
       captain: existing?.captain ?? "You",
@@ -228,7 +228,7 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
     const pool: CreatedPool = {
       id, origin: filters.origin, destination: filters.destination, date: filters.date,
       timeFrom: filters.timeFrom, timeTo: filters.timeTo,
-      joined: Math.min(Math.max(Number(partySize), 1), poolGoal), goal: poolGoal,
+      joined: Math.min(Math.max(Number(partySize), 1), 25), goal: Math.max(poolGoal, Math.min(Math.max(Number(partySize), 1), 25)),
       baggageKg: Math.max(Number(baggage) || 0, 0), captain: "Ayush Rajput",
       createdAt: new Date().toISOString(),
     };
@@ -247,6 +247,7 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
       return;
     }
     setRouteError("");
+    setPartySize(String(Math.min(Math.max(Number(partySize) || 1, 1), 25)));
     setFilters({ origin, destination, date, timeFrom, timeTo });
     setSearched(true);
   }
@@ -276,7 +277,7 @@ export function ExploreFlights({ initialSearch }: { initialSearch?: InitialSearc
           </div>
           {routeError && <p className="airport-search-error" role="alert">{routeError}</p>}
           <div className="search-options-row">
-            <label className="compact-field"><Users size={15} /><span>Your party</span><select value={partySize} onChange={(event) => setPartySize(event.target.value)} aria-label="Your party size">{[1, 2, 3, 4].map((n) => <option value={n} key={n}>{n} {n === 1 ? "traveler" : "travelers"}</option>)}</select></label>
+            <label className="compact-field party-size-field"><Users size={15} /><span>Your party</span><input type="number" inputMode="numeric" min="1" max="25" step="1" value={partySize} onChange={(event) => { const value = event.target.value; setPartySize(value === "" ? "" : String(Math.min(Number(value), 25))); }} onBlur={() => setPartySize(String(Math.min(Math.max(Number(partySize) || 1, 1), 25)))} aria-label="Your party size, from 1 to 25 travelers" /><small>travelers · max 25</small></label>
             <span className="option-divider" />
             <label className="compact-field"><Luggage size={15} /><span>Approx. baggage</span><input type="number" min="0" max="60" value={baggage} onChange={(event) => setBaggage(event.target.value)} aria-label="Approximate baggage weight in kilograms" /><small>kg</small></label>
             <button className="primary-button search-submit" type="submit"><Search size={16} /> Search pools <ArrowRight size={15} /></button>
