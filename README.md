@@ -1,90 +1,263 @@
-# FarePool
+# ✈️ FarePool – Group Travel Coordination Platform
 
-FarePool is a responsive group travel coordination prototype for NovaStark Hacks 2026. It supports Supabase email/password sign-up and log-in once project settings are configured; signed-in users can save flyer profile details to Supabase Auth metadata.
+**FarePool** is a responsive group travel coordination prototype developed for **NovaStarK Hacks 2026**. It aims to simplify group travel planning by bringing flight route inputs, group coordination, fare estimates, quote drafts, and traveler information into a unified workspace.
 
-> **Prototype notice:** This project does not connect to airline inventory, send quote requests, reserve seats, issue tickets or PNRs, arrange cabs, or collect or move money. Flight options, fares, travelers, pool counts, and wallet activity are sample data. The wallet remains a non-financial preview. Group Desk quote requests are saved as drafts in Supabase for signed-in users; they are not sent to airlines.
+The project focuses on making group travel coordination easier through an organized interface where users can manage travel-related information and collaborate around group travel plans.
 
-## Run locally
+> **⚠️ Prototype Notice:** FarePool is currently a prototype. It does not connect to airline inventory, send actual quote requests, reserve seats, issue tickets or PNRs, arrange cabs, or collect or transfer money.
 
-Requirements: Node.js 20.9 or newer and npm.
+---
+
+## 🌟 Project Highlights
+
+- ✈️ Flight route inputs with airport swap functionality.
+- 👥 Group travel coordination and group desk dashboard.
+- 💰 Group unlock estimates.
+- 📝 Saved quote drafts.
+- 🤖 FarePool assistant.
+- 📊 Dynamic workspace sidebar.
+- 🔐 Supabase email/password authentication.
+- 👤 Flyer profile details saved to Supabase Auth metadata.
+- 🔔 In-app notification center.
+- 📱 Responsive user interface.
+- 🔗 Instagram and WhatsApp social media integration in the footer.
+
+---
+
+## 🛠️ Tech Stack
+
+The repository structure indicates the following technologies and tools:
+
+| Technology | Purpose |
+|---|---|
+| Next.js | React-based application framework |
+| React | Building user interfaces |
+| TypeScript | Type-safe development |
+| Supabase | Authentication and user profile metadata |
+| CSS / PostCSS | Styling and CSS processing |
+| npm | Package management |
+| Git & GitHub | Version control and collaboration |
+
+---
+
+## 📂 Project Structure
+
+```text
+FarePool/
+│
+├── public/
+│   └── Static assets and public resources
+│
+├── src/
+│   └── Application source code
+│
+├── supabase/
+│   └── migrations/
+│       └── Database migration files
+│
+├── .env.example
+├── .gitignore
+├── AGENTS.md
+├── README.md
+├── next-env.d.ts
+├── next.config.ts
+├── package.json
+├── package-lock.json
+├── postcss.config.mjs
+└── tsconfig.json
+```
+
+---
+
+## ⚙️ Core Functionalities
+
+### 1. Flight Route Management
+- Enter flight route information.
+- Manage departure and destination airports.
+- Swap airport selections using the route swap control.
+
+### 2. Group Travel Coordination
+- Group travel workspace.
+- Group desk quote request dashboard.
+- Group unlock estimates.
+- Saved quote drafts.
+
+### 3. FarePool Assistant
+- Assistant integrated into the FarePool workspace.
+- Dynamic workspace sidebar for easier navigation.
+
+### 4. Authentication & User Profiles
+- Supabase email/password sign-up.
+- Supabase email/password login.
+- Save flyer profile details to Supabase Auth metadata.
+- Access profile information for signed-in users.
+
+### 5. Notifications & Social Integration
+- In-app notification center.
+- Instagram and WhatsApp brand icons in the footer.
+
+---
+
+## 🔄 Project Workflow – Flowchart
+
+The following flowchart represents the high-level user journey and major modules of FarePool.
+
+```mermaid
+flowchart TD
+    A([User Visits FarePool]) --> B[Open FarePool Application]
+
+    B --> C{Authentication}
+
+    C -->|Sign Up| D[Supabase Sign Up]
+    C -->|Login| E[Supabase Login]
+
+    D --> F[User Profile]
+    E --> F
+
+    F --> G[FarePool Workspace]
+
+    G --> H[Flight Route Management]
+    G --> I[Group Travel Coordination]
+    G --> J[FarePool Assistant]
+    G --> K[Notifications]
+
+    H --> L[Enter Flight Route]
+    L --> M[Select Departure and Destination]
+    M --> N[Swap Airports if Required]
+
+    I --> O[Group Desk Dashboard]
+    O --> P[Group Unlock Estimates]
+    O --> Q[Save Quote Drafts]
+
+    J --> R[Assistant and Dynamic Sidebar]
+
+    K --> S[In-App Notification Center]
+
+    N --> T[Travel Planning Workspace]
+    P --> T
+    Q --> T
+    R --> T
+    S --> T
+
+    T --> U([User Continues Group Travel Planning])
+
+    style A fill:#d1fae5,stroke:#059669,color:#065f46
+    style G fill:#dbeafe,stroke:#2563eb,color:#1e40af
+    style U fill:#d1fae5,stroke:#059669,color:#065f46
+```
+
+---
+
+## 🔑 Environment Setup
+
+FarePool uses Supabase for authentication.
+
+To configure the project locally:
+
+**1. Clone the repository**
 
 ```bash
-npm ci
+git clone <your-repository-url>
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd FarePool
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Configure environment variables**
+
+Create a `.env.local` file in the root directory using `.env.example` as a reference.
+
+Add the Supabase configuration values required by the application.
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+**5. Start the development server**
+
+```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). If port 3000 is already in use, Next.js will show the alternate local address in the terminal.
+**6. Open the application**
 
-## Group Desk quote draft setup
+Visit:
 
-To persist Group Desk quote requests, apply `supabase/migrations/20261206_group_quote_requests.sql` in the Supabase SQL Editor for your project. The table uses row-level security so signed-in users can only read and create their own requests. Guests can browse the app, but must sign in to save a quote draft.
-
-The savings and perk tiers shown in Group Desk are estimates for the prototype; the airline must confirm final fares, eligibility, and terms.
-
-## App walkthrough
-
-Start at the public landing page (`/`). The quickest presentation path takes about two minutes:
-
-1. **Landing page** (`/`): try the route/date search or use **Explore available pools**.
-2. **Explore flights** (`/explore`): search over the bundled global airport directory by city, country, or airport code; adjust the date and time filter; and review indicative planning fares.
-3. **My pools** (`/dashboard`): show the group milestones and flight poll. Choose **Preview +3 travelers**, then show the baggage planner, cab interest matching, and conditional perk statuses.
-4. **Group desk** (`/group-desk`): choose a pool to see its estimated savings and conditional perks, then save a quote request draft to your signed-in Supabase account. It is not sent to an airline.
-5. **Wallet** (`/wallet`): preview the hold and refund states. No payment is taken, and the trip summary is not a ticket or PNR.
-
-The sign-up and log-in screen is at `/auth`. Visitors can browse the landing page, explore routes, and open the preview screens without an account. Sign in only when you want to manage your account profile. Without Supabase project settings, the auth screen explains that account access is unavailable and does not treat a local profile as a signed-in account.
-
-Pool counts and base fares are illustrative. Saved quote request drafts remain available in Supabase after reload.
-
-## Build and run for a presentation
-
-```bash
-npm run build
-npm run start
+```text
+http://localhost:3000
 ```
 
-Then open [http://localhost:3000](http://localhost:3000). Keep the development server running while presenting if you want to use the interactive demo controls; the production server also supports the same demo flow after a successful build.
+---
 
-## Deploy to Vercel
+## ⚠️ Prototype Limitations
 
-1. Push this repository to GitHub and import it in Vercel.
-2. Keep the detected **Next.js** framework preset and default build settings. Vercel detects the `package-lock.json` and installs with npm.
-3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in Vercel’s project environment settings if you want sign-up and log-in enabled on the deployed site.
-4. Deploy and open the generated URL. Walk through `/`, `/auth`, `/explore`, `/dashboard`, `/group-desk`, and `/wallet` using the app steps above.
+FarePool is designed as a group travel coordination prototype, not a live travel booking platform.
 
-The airport autocomplete uses a bundled directory of 4,008 airports with scheduled passenger flights, so airport suggestions do not depend on a live search API. The directory snapshot is from [AirportMiles open data](https://airportmiles.com/data) (CC0, updated November 2026). This directory is for airport selection only; it does not provide live schedules, fares, or seat availability.
+Currently, it does not:
 
-The project uses Next.js App Router, React, TypeScript, Tailwind CSS, and Lucide icons. Its build command is `npm run build`.
+- Connect to real airline inventory.
+- Send actual airline quote requests.
+- Reserve flight seats.
+- Generate tickets or PNRs.
+- Arrange transportation or cabs.
+- Process payments or transfer money.
 
-## Important limitations
+Flight options, fares, travelers, pool counts, and other travel-related information should be treated as prototype data.
 
-- Search results and fares are sample data; there is no live flight API connection.
-- Pool membership and votes are in-browser prototype interactions, not shared across devices. Group quote drafts are saved per signed-in Supabase account.
-- Sign-up, log-in, and password recovery need Supabase project environment variables and configured email redirect URLs. Public browsing does not require an account.
-- The help panel can use Gemini for open-ended answers when `GEMINI_API_KEY` is configured. Without it, it uses a built-in FarePool guide. Do not send passwords, payment details, or identity numbers in chat.
-- A prepared group quote is not transmitted to an airline or travel provider.
-- Deposit and refund actions are simulations. No payment provider, escrow, wallet balance, or refund is connected.
-- Airline group sizes, discounts, baggage rules, seats, lounge access, and other benefits require confirmation from the airline or partner for the specific itinerary.
-## Supabase authentication setup
+---
 
-FarePool uses Supabase Auth for email/password registration, login, sessions, and saving flyer profile fields. Copy `.env.example` to `.env.local`, then set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from your Supabase project’s API settings. Restart the Next.js server after changing environment variables.
+## 🎯 Project Goals
 
-In Supabase Authentication → URL Configuration, add your local and deployed callback URLs:
+The main goal of FarePool is to explore how group travel planning can become more organized through a centralized digital workspace.
 
-- `http://localhost:3000/auth/callback`
-- `http://localhost:3000/auth/confirm`
-- `https://YOUR_DEPLOYED_DOMAIN/auth/callback`
-- `https://YOUR_DEPLOYED_DOMAIN/auth/confirm`
+The project focuses on:
 
-If you turn email confirmation back on, set the **Confirm sign up** email template in Supabase Authentication → Email Templates to use the token-hash confirmation route:
+- Simplifying group travel coordination.
+- Providing a structured travel planning interface.
+- Organizing flight route information.
+- Exploring group fare estimation workflows.
+- Making traveler information easier to manage.
+- Creating a responsive and user-friendly experience.
 
-```html
-<h2>Confirm your email address</h2>
-<p>Follow this link to confirm your email and finish creating your account:</p>
-<p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next={{ .RedirectTo }}">Confirm email address</a></p>
-```
+---
 
-The app verifies that token on the server and establishes the signed-in session before redirecting to the dashboard. With **Confirm email** turned off, new sign-ups are signed in immediately. The login form includes a **Forgot password?** flow; Supabase's **Reset password** email should keep its standard confirmation URL and redirect back to `/auth/callback`. Profile details are stored in the signed-in user's Supabase Auth metadata. Do not store PAN, passport, or other government ID numbers in this profile.
+## 🚀 Future Improvements
 
-## FarePool help assistant
+Some potential improvements for future versions include:
 
-The sidebar help chat works without additional setup using a built-in guide. For open-ended Gemini answers, add a server-only `GEMINI_API_KEY` from Google AI Studio to `.env.local` (optionally set `GEMINI_MODEL`, default `gemini-3.8-flash`) and restart Next.js. The browser never receives the API key. When Gemini is enabled, chat messages are sent to Google's Gemini API; the assistant is instructed not to claim that FarePool makes bookings or handles payments.
+- Integration with real flight data APIs.
+- Live airline fare comparison.
+- Actual group booking workflows.
+- Real-time group collaboration.
+- Advanced traveler management.
+- Secure payment gateway integration.
+- Automated notifications and updates.
+
+---
+
+## 👨‍💻 Development
+
+**Project:** FarePool  
+**Event:** NovaStarK Hacks 2026  
+**Category:** Group Travel Coordination  
+**Status:** Prototype
+
+---
+
+## ❤️ Acknowledgement
+
+FarePool represents an exploration of how technology can make group travel planning more organized, accessible, and convenient.
+
+Built with the aim of turning a travel coordination challenge into a practical digital solution.
+
+**Thanks for checking out FarePool!** ✈️
