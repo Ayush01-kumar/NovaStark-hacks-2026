@@ -1,5 +1,4 @@
 import {
-  Bell,
   Building2,
   Compass,
   CreditCard,
@@ -11,6 +10,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { AccountMenu } from "@/components/account-menu";
 import { WorkspaceSidebar } from "@/components/workspace-sidebar";
 import { HelpAssistant } from "@/components/help-assistant";
+import { NotificationCenter } from "@/components/notification-center";
 
 type AppShellProps = {
   active: "explore" | "pools" | "wallet" | "desk" | "perks" | "account";
@@ -26,7 +26,7 @@ export function AppShell({ active, breadcrumb, children }: AppShellProps) {
       <main className="main-column">
         <header className="topbar">
           <div className="breadcrumb"><span>{active === "explore" ? "Explore flights" : active === "wallet" ? "Split & pay" : active === "desk" ? "Group desk" : active === "perks" ? "Perks & offers" : active === "account" ? "Account" : "My pools"}</span><span className="breadcrumb-slash">/</span><strong>{breadcrumb}</strong></div>
-          <div className="topbar-actions"><div className="demo-pill"><span /> PREVIEW</div><button className="icon-button" aria-label="Notifications"><Bell size={17} /><i /></button><AccountMenu /></div>
+          <div className="topbar-actions"><div className="demo-pill"><span /> PREVIEW</div><NotificationCenter /><AccountMenu /></div>
         </header>
         <div className="dashboard-content">{children}<footer className="dashboard-footer"><span>FarePool · Preview environment</span><span><Compass size={13} /> Live provider connections are required for booking</span><span>© 2026 FarePool</span></footer></div>
         <SiteFooter />

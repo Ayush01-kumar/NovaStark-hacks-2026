@@ -18,6 +18,7 @@ import {
   Users,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { publishNotification } from "@/components/notification-center";
 
 type Pool = { id: string; route: string; from: string; to: string; date: string; members: number; target: number; status: string; color: string; baseFare: number };
 type PoolPerk = { label: string; unlockAt: number; active: boolean };
@@ -158,6 +159,7 @@ export function GroupDesk() {
     setRequests((current) => [saved, ...current]);
     setSubmitted(true);
     setAnnouncement(`Quote request draft ${saved.reference} saved for ${saved.route}.`);
+    publishNotification({ userId, title: "Group quote draft saved", message: `${saved.route} · ${saved.traveler_count} travelers · ${saved.reference}` });
   }
 
   function resetRequest() {
