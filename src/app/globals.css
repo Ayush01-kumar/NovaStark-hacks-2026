@@ -386,7 +386,7 @@ h1 span { color: var(--gold); font-size: 17px; vertical-align: 4px; }
 .time-range-control input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; color: #dce6f2; color-scheme: dark; background: transparent; font: inherit; font-family: var(--mono); font-size: 8px; }
 .time-range-control > span { color: #75849a; font-size: 7px; }
 .time-range-hint { color: #728198; font-size: 6px; line-height: 1.35; }
-.swap-airports { display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 6px; border: 1px solid rgba(255,255,255,.08); border-radius: 9px; color: #91a2b9; background: rgba(255,255,255,.03); cursor: pointer; transition: .18s ease; }
+.swap-airports { display: grid; place-items: center; width: 28px; height: 28px; margin-top: 23px; border: 1px solid rgba(255,255,255,.08); border-radius: 9px; color: #91a2b9; background: rgba(255,255,255,.03); cursor: pointer; transition: .18s ease; }
 .swap-airports:hover { color: #b9dcff; border-color: rgba(59,130,246,.32); background: rgba(59,130,246,.08); }
 .search-options-row { display: flex; align-items: center; gap: 13px; margin-top: 15px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.055); }
 .compact-field { display: flex; align-items: center; gap: 7px; color: #7d8ba0; font-size: 8px; }
